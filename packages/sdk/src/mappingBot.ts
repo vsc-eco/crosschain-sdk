@@ -1,4 +1,5 @@
 import type { MagiConfig, SwapAsset } from '@vsc.eco/crosschain-core';
+import { verifyBtcDepositAddress } from './btcDepositAddress.js';
 
 export interface BtcDepositRequest {
 	recipient: string;
@@ -42,5 +43,7 @@ export async function requestBtcDepositAddress(
 	const match = text.match(/address mapping (?:created|exists): (\S+)/);
 	if (!match) throw new Error(`Unexpected mapping bot response: ${text}`);
 
-	return { address: match[1], raw: text };
+	// Only the BTC contract's own address for this instruction is returned
+	// (ALTERA-BTC-BOT-SINGLE-SOURCE-1).
+	return { address: await verifyBtcDepositAddress(instruction, match[1], config), raw: text };
 }
