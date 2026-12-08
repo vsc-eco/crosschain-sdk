@@ -38,7 +38,7 @@ export interface BtcVaultState {
 }
 
 const VAULT_ENTRY_SIZE = 91; // types.go VaultEntrySize
-// isFundHoldingStatus (vault_lifecycle.go): Active, Retiring, Draining, Inactive.
+// VaultStatusActive (btcvault): the only status the bot derives new addresses from.
 const VAULT_ACTIVE = 1;
 
 /**
