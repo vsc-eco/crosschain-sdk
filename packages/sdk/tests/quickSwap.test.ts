@@ -126,6 +126,56 @@ describe('createMagi + buildQuickSwap', () => {
 			})
 		).rejects.toThrow();
 	});
+
+	// XSDK-MINOUT-ZERO-ON-INDEXER-ERROR-1: with no pool quote the swap used to go
+	// out with no min_amount_out, so the router took any price.
+	it('refuses to build a swap when the pool source has no quote', async () => {
+		const down: PoolProvider = { async getPoolDepths() { return null; } };
+		const magi = createMagi({ pools: down });
+		await expect(
+			magi.buildQuickSwap({
+				username: 'vaultec',
+				assetIn: 'HBD',
+				amountIn: CoinAmount.fromDecimal('10', 'HBD'),
+				assetOut: 'BTC',
+				recipient: 'bc1q5hnuykyu0ejkwktheh5mq2v9dp2y3674ep0kss'
+			})
+		).rejects.toThrow('no pool quote');
+	});
+
+	it('refuses a two-hop swap when one of its pools has no quote', async () => {
+		const hiveOnly: PoolProvider = {
+			async getPoolDepths(a, b) {
+				const pair = [a, b].map((s) => s.toLowerCase()).sort().join('/');
+				return pair === 'hbd/hive' ? mockPools().getPoolDepths(a, b) : null;
+			}
+		};
+		const magi = createMagi({ pools: hiveOnly });
+		await expect(
+			magi.buildQuickSwap({
+				username: 'vaultec',
+				assetIn: 'HIVE',
+				amountIn: CoinAmount.fromDecimal('100', 'HIVE'),
+				assetOut: 'BTC',
+				recipient: 'bc1q5hnuykyu0ejkwktheh5mq2v9dp2y3674ep0kss'
+			})
+		).rejects.toThrow('no pool quote');
+	});
+
+	it('still builds on a real quote when the caller asks for 100% slippage', async () => {
+		const magi = createMagi({ pools: mockPools() });
+		const res = await magi.buildQuickSwap({
+			username: 'vaultec',
+			assetIn: 'HBD',
+			amountIn: CoinAmount.fromDecimal('10', 'HBD'),
+			assetOut: 'BTC',
+			recipient: 'bc1q5hnuykyu0ejkwktheh5mq2v9dp2y3674ep0kss',
+			slippageBps: 10_000
+		});
+		expect(res.preview.expectedOutput > 0n).toBe(true);
+		expect(res.preview.minAmountOut).toBe(0n);
+		expect(res.ops).toHaveLength(2);
+	});
 });
 
 describe('createMagi.quickSwap() with mock Aioha', () => {
