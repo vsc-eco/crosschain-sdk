@@ -102,7 +102,13 @@ export interface QuickSwapResult {
 
 export function createMagi(opts: CreateMagiOptions = {}): MagiClient {
 	const config = opts.config ?? MAINNET_CONFIG;
-	const pools = opts.pools ?? createDefaultPoolProvider(undefined, config.indexerUrl);
+	const pools =
+		opts.pools ??
+		createDefaultPoolProvider(
+			config.gqlUrls && config.gqlUrls.length > 0 ? config.gqlUrls : config.gqlUrl,
+			config.indexerUrl,
+			config.dexRouterContractId
+		);
 	const prices = opts.prices;
 	const balances = opts.balances ?? createHiveBalanceProvider();
 	const aioha = opts.aioha;
