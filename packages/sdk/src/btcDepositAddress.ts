@@ -39,30 +39,43 @@ export interface BtcVaultState {
 
 const VAULT_ENTRY_SIZE = 91; // types.go VaultEntrySize
 // isFundHoldingStatus (vault_lifecycle.go): Active, Retiring, Draining, Inactive.
-const CREDITED_STATUSES = new Set([1, 2, 3, 4]);
+const VAULT_ACTIVE = 1;
 
-/** The key pairs whose addresses the contract credits, the active one first;
- *  on a contract with no vault list yet, the registered pair. */
-export function creditedVaultKeys(state: BtcVaultState): VaultKeys[] {
+/**
+ * The key pair new deposit addresses come from, chosen as the honest mapping
+ * bot chooses it (go-vsc-node cmd/mapping-bot/mapper/graphql_client.go
+ * FetchPublicKeys): the ACTIVE generation (va) when the contract has a vault
+ * list, else the registered pair ("pubkey"/"backupkey"). An older generation
+ * stays credited only until it is purged, so a saved address of it would stop
+ * crediting: it is never returned. Throws where the bot refuses.
+ */
+export function activeVaultKeys(state: BtcVaultState): VaultKeys {
 	const blob = fromHex(state.v);
+	const vaBytes = fromHex(state.va);
+	const active =
+		vaBytes.length === 4 ? new DataView(vaBytes.buffer, vaBytes.byteOffset).getUint32(0) : null;
+	if (blob.length === 0) {
+		// C1: a rotation always leaves vault entries, so a generation above 0
+		// with no list is a broken read; the registered pair is gen 0's.
+		if (active !== null && active > 0)
+			throw new Error(`vault list missing while generation ${active} is active`);
+		const primary = fromHex(state.pubkey);
+		const backup = fromHex(state.backupkey);
+		if (primary.length !== 33 || backup.length !== 33) throw new Error('no vault keys');
+		return { generation: 0, primary, backup };
+	}
 	if (blob.length % VAULT_ENTRY_SIZE !== 0) throw new Error('vault list is not whole entries');
-	const active = state.va ? parseInt(state.va, 16) : 0;
-	const out: VaultKeys[] = [];
+	if (active === null) throw new Error('vault list present but no active generation (va)');
 	for (let i = 0; i < blob.length; i += VAULT_ENTRY_SIZE) {
 		const e = blob.subarray(i, i + VAULT_ENTRY_SIZE);
-		const generation = new DataView(e.buffer, e.byteOffset, 4).getUint32(0);
+		if (new DataView(e.buffer, e.byteOffset, 4).getUint32(0) !== active) continue;
+		if (e[70] !== VAULT_ACTIVE) throw new Error(`generation ${active} is ${e[70]}, not active`);
 		const primary = e.slice(4, 37);
 		const backup = e.slice(37, 70);
-		if (CREDITED_STATUSES.has(e[70]) && !isZero(primary) && !isZero(backup))
-			out.push({ generation, primary, backup });
+		if (isZero(primary) || isZero(backup)) throw new Error(`generation ${active} has no keys`);
+		return { generation: active, primary, backup };
 	}
-	out.sort((a, b) => Number(b.generation === active) - Number(a.generation === active));
-	if (out.length > 0) return out;
-	const primary = fromHex(state.pubkey);
-	const backup = fromHex(state.backupkey);
-	return primary.length === 33 && backup.length === 33
-		? [{ generation: active, primary, backup }]
-		: [];
+	throw new Error(`active generation ${active} is not in the vault list`);
 }
 
 /** The P2WSH address the contract credits for `instruction` under one key pair. */
@@ -94,8 +107,9 @@ export async function btcDepositAddressFor(
 
 /**
  * `address` (lower case) if it is the BTC contract's own deposit address for
- * `instruction` under a generation it credits; throws otherwise, and when the
- * vault keys cannot be confirmed by two node operators.
+ * `instruction` under the active generation, the one the honest bot derives
+ * from; throws otherwise, and when the vault keys cannot be confirmed by two
+ * node operators.
  */
 export async function verifyBtcDepositAddress(
 	instruction: string,
@@ -107,11 +121,16 @@ export async function verifyBtcDepositAddress(
 		throw new Error(
 			'The Bitcoin vault keys could not be confirmed by two Magi nodes, so no address is returned.'
 		);
-	const credited = await Promise.all(
-		creditedVaultKeys(state).map((k) => btcDepositAddressFor(instruction, k, config.network))
-	);
+	let keys: VaultKeys;
+	try {
+		keys = activeVaultKeys(state);
+	} catch (e) {
+		throw new Error(
+			`The Bitcoin vault has no usable active keys just now (${(e as Error).message}), so no address is returned.`
+		);
+	}
 	const given = address.trim().toLowerCase();
-	if (!credited.includes(given))
+	if ((await btcDepositAddressFor(instruction, keys, config.network)) !== given)
 		throw new Error(
 			`The mapping bot's address ${address} is not the Bitcoin contract's address for this deposit.`
 		);
