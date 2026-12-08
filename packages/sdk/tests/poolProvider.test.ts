@@ -9,11 +9,21 @@ const ROUTER = 'vsc1Router';
 const REAL = 'vsc1RealPool';
 const FAKE = 'vsc1FakePool';
 const NODE = 'https://node.example';
+const NODE2 = 'https://node2.example';
 const DEAD = 'https://dead.example';
+// A node resyncing answers 200 with old state (vsc.techcoderx.com 12-08 18:29:
+// block 110,782,242 against 112,350,343; hbd/hive 2,696,042 / 51,167,502
+// against 2,390,814 / 66,260,303; no hbd/usdc pool yet).
+const STALE = 'https://stale.example';
 const INDEXER = 'https://indexer.example';
+const HEAD = 112_350_343;
+let probes = 0;
 
-function stubNetwork(opts: { nodeDown?: boolean; routerHasPool?: boolean; deadFirst?: boolean } = {}) {
+function stubNetwork(
+	opts: { nodeDown?: boolean; routerHasPool?: boolean; readsDown?: boolean } = {}
+) {
 	const calls: string[] = [];
+	probes = 0;
 	const fetchMock = vi.fn(async (url: string, init: { body: string }) => {
 		calls.push(url);
 		const q = JSON.parse(init.body).query as string;
@@ -31,12 +41,22 @@ function stubNetwork(opts: { nodeDown?: boolean; routerHasPool?: boolean; deadFi
 			});
 		}
 		if (url.startsWith(DEAD) || opts.nodeDown) throw new TypeError('fetch failed');
+		if (opts.readsDown && !q.includes('localNodeInfo')) throw new TypeError('fetch failed');
+		const stale = url.startsWith(STALE);
+		if (q.includes('localNodeInfo')) {
+			probes++;
+			return json({ localNodeInfo: { last_processed_block: stale ? 110_782_242 : HEAD } });
+		}
 		if (q.includes(ROUTER)) {
 			return json({ s: { 'pool-btc-hbd': opts.routerHasPool === false ? null : REAL } });
 		}
 		if (q.includes(REAL)) {
 			// chain r0/r1 as the node returns them with encoding "hex"
-			return json({ n: { a0n: 'btc', a1n: 'hbd' }, r: { r0: (2349826).toString(16), r1: (1513412).toString(16) } });
+			const [r0, r1] = stale ? [2696042, 51167502] : [2349826, 1513412];
+			return json({
+				n: { a0n: 'btc', a1n: 'hbd' },
+				r: { r0: r0.toString(16), r1: r1.toString(16) }
+			});
 		}
 		return json({ s: null });
 	});
@@ -44,7 +64,10 @@ function stubNetwork(opts: { nodeDown?: boolean; routerHasPool?: boolean; deadFi
 	return calls;
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+	vi.useRealTimers();
+	vi.unstubAllGlobals();
+});
 
 describe('default pool provider', () => {
 	it('prices on the pool the router swaps through, with its chain reserves', async () => {
@@ -53,6 +76,14 @@ describe('default pool provider', () => {
 		const d = await p.getPoolDepths('HBD', 'BTC');
 		expect(d?.contractId).toBe(REAL);
 		expect(d?.reserve0).toBe(2349826n);
+		expect(d?.reserve1).toBe(1513412n);
+	});
+
+	it('never prices from a node lagging the freshest, even when it is listed first', async () => {
+		stubNetwork();
+		const p = createDefaultPoolProvider([DEAD, STALE, NODE], INDEXER, ROUTER);
+		const d = await p.getPoolDepths('hbd', 'btc');
+		expect(d?.reserve0).toBe(2349826n); // the current node's, not 2,696,042
 		expect(d?.reserve1).toBe(1513412n);
 	});
 
@@ -70,18 +101,24 @@ describe('default pool provider', () => {
 		expect(calls.some((u) => u.startsWith(INDEXER))).toBe(false);
 	});
 
-	it('a dead node is tried once, then the node that answered goes first', async () => {
+	it('a dead node costs one probe a minute, not one per quote', async () => {
 		const calls = stubNetwork();
 		const p = createDefaultPoolProvider([DEAD, NODE], INDEXER, ROUTER);
 		await p.getPoolDepths('hbd', 'btc');
 		calls.length = 0;
-		await new Promise((r) => setTimeout(r, 0));
-		const p2 = p; // same provider: pool id cached, reserves cached for 5 s
-		expect((await p2.getPoolDepths('btc', 'hbd'))?.contractId).toBe(REAL);
-		vi.useFakeTimers({ now: Date.now() + 6_000 });
-		await p2.getPoolDepths('btc', 'hbd');
-		vi.useRealTimers();
+		vi.useFakeTimers({ now: Date.now() + 6_000 }); // past the 5 s reserve cache, inside the pick
+		expect((await p.getPoolDepths('btc', 'hbd'))?.contractId).toBe(REAL);
 		expect(calls.filter((u) => u.startsWith(DEAD))).toHaveLength(0);
+	});
+
+	it('when every current node fails a read, the next quote probes again', async () => {
+		stubNetwork({ readsDown: true });
+		const p = createDefaultPoolProvider([NODE, NODE2], INDEXER, ROUTER);
+		expect((await p.getPoolDepths('hbd', 'btc'))?.contractId).toBe(FAKE); // indexer fallback
+		const before = probes;
+		vi.useFakeTimers({ now: Date.now() + 6_000 }); // inside the 60 s pick
+		await p.getPoolDepths('hbd', 'btc');
+		expect(probes).toBeGreaterThan(before);
 	});
 
 	it('without a router id it behaves as before (indexer only)', async () => {

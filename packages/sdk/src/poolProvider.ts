@@ -8,6 +8,12 @@ const HASURA_PATH = '/v1/graphql';
 const NODE_PATH = '/api/v1/graphql';
 const NODE_TIMEOUT_MS = 8_000;
 const CACHE_TTL = 5_000;
+// Node choice, as Altera's nodeSelection/probes.ts: a node more than
+// FRESH_BLOCKS behind the freshest responder is serving old state (a node
+// resyncing answers 200 with reserves weeks old) and is never used.
+const PROBE_TIMEOUT_MS = 3_000;
+const FRESH_BLOCKS = 20;
+const PICK_TTL = 60_000;
 
 /**
  * Pool depths for a pair, priced on the pool the swap really goes through.
@@ -20,7 +26,7 @@ const CACHE_TTL = 5_000;
  * reserves lagged the node's booking (INDEXER-REGISTRY-FIRSTMATCH-1,
  * INDEXER-NODESHARE-MISBOOK-1). The indexer is used only when no node answers.
  * When the router has no pool for the pair, there is none: the router could not
- * swap it.
+ * swap it. Only nodes within FRESH_BLOCKS of the freshest are asked.
  */
 export function createDefaultPoolProvider(
 	gqlUrls?: string | string[],
@@ -33,6 +39,7 @@ export function createDefaultPoolProvider(
 	const poolIds = new Map<string, string>(); // the router's mapping never changes
 	const chainCache = new Map<string, { depths: PoolDepths | null; ts: number }>();
 	let cache: { entries: PoolDepths[]; ts: number } | null = null;
+	let picked: { nodes: string[]; ts: number } | null = null;
 
 	return {
 		async getPoolDepths(assetA, assetB) {
@@ -45,11 +52,14 @@ export function createDefaultPoolProvider(
 				const hit = chainCache.get(pair);
 				if (hit && now - hit.ts <= CACHE_TTL) return hit.depths;
 				try {
-					const depths = await chainPoolDepths(nodes, routerContractId, pair, poolIds);
+					if (!picked || now - picked.ts > PICK_TTL)
+						picked = { nodes: await freshNodes(nodes), ts: now };
+					const depths = await chainPoolDepths(picked.nodes, routerContractId, pair, poolIds);
 					chainCache.set(pair, { depths, ts: now });
 					return depths;
 				} catch {
-					// no node answered: fall back to the indexer
+					picked = null; // probe again next time
+					// no current node answered: fall back to the indexer
 				}
 			}
 
@@ -67,11 +77,40 @@ export function createDefaultPoolProvider(
 	};
 }
 
-/** Tries each node in turn; the one that answers moves to the front, so a
- *  dead node costs its timeout once, not on every quote. */
+/** The nodes within FRESH_BLOCKS of the freshest responder, fastest first
+ *  (Altera nodeSelection/probes.ts pickBest). Empty when none answers. */
+async function freshNodes(nodes: string[]): Promise<string[]> {
+	const results = await Promise.allSettled(
+		nodes.map(async (url) => {
+			const started = Date.now();
+			const res = await fetch(url, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ query: '{ localNodeInfo { last_processed_block } }' }),
+				signal: AbortSignal.timeout(PROBE_TIMEOUT_MS)
+			});
+			if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+			const body = (await res.json()) as {
+				data?: { localNodeInfo?: { last_processed_block?: number } };
+			};
+			const block = body?.data?.localNodeInfo?.last_processed_block;
+			if (block == null) throw new Error(`${url} → no localNodeInfo`);
+			return { url, block: Number(block), latency: Date.now() - started };
+		})
+	);
+	const answered = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+	if (answered.length === 0) return [];
+	const freshest = Math.max(...answered.map((r) => r.block));
+	return answered
+		.filter((r) => r.block >= freshest - FRESH_BLOCKS)
+		.sort((a, b) => a.latency - b.latency)
+		.map((r) => r.url);
+}
+
+/** Asks each of the (current) nodes in turn until one answers. */
 async function nodeQuery<T>(nodes: string[], query: string): Promise<T> {
 	let last: unknown;
-	for (const url of [...nodes]) {
+	for (const url of nodes) {
 		try {
 			const res = await fetch(url, {
 				method: 'POST',
@@ -83,14 +122,12 @@ async function nodeQuery<T>(nodes: string[], query: string): Promise<T> {
 			const body = (await res.json()) as { data?: T; errors?: Array<{ message: string }> };
 			if (body.errors?.length) throw new Error(body.errors.map((e) => e.message).join('; '));
 			if (!body.data) throw new Error(`${url} → no data`);
-			const i = nodes.indexOf(url);
-			if (i > 0) nodes.unshift(...nodes.splice(i, 1));
 			return body.data;
 		} catch (err) {
 			last = err;
 		}
 	}
-	throw last ?? new Error('no Magi node configured');
+	throw last ?? new Error('no current Magi node answered');
 }
 
 /** null: the router has no pool for the pair. Throws when no node answers. */
