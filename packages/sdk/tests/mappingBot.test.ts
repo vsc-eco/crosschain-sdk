@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { requestBtcDepositAddress } from '../src/mappingBot.js';
 import { MAINNET_CONFIG } from '@vsc.eco/crosschain-core';
 
-describe('requestBtcDepositAddress (live)', () => {
+// Live: each call also reads the BTC vault keys from the nodes (3 s per dead node).
+describe('requestBtcDepositAddress (live)', { timeout: 60_000 }, () => {
 	it('returns a BTC address for a HIVE swap instruction', async () => {
 		const res = await requestBtcDepositAddress(
 			{

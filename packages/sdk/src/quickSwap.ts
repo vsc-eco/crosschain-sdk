@@ -67,6 +67,15 @@ export async function buildQuickSwap(
 	// Preview: pick single-hop vs two-hop math based on whether there's a
 	// direct pool for the pair.
 	const preview = await previewSwap(amountIn, assetIn, assetOut, slippageBps, pools);
+	// No quote (the pool source failed or has no pool for the pair) means no
+	// min_amount_out, and the router would then take any price: refuse instead,
+	// as Altera does (hasQuoteMinimum). A caller who asks for 100% slippage on a
+	// real quote still gets a minimum of 0, as before.
+	if (preview.expectedOutput <= 0n) {
+		throw new Error(
+			`no pool quote for ${assetIn} -> ${assetOut}: refusing to build a swap without a minimum output`
+		);
+	}
 
 	// Referral-fee qualification. Skip the network call entirely if no referral
 	// configured — saves a round-trip for zero-effect lookups.

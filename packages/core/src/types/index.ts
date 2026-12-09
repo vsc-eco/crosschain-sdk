@@ -57,6 +57,13 @@ export const TESTNET_CONFIG: MagiConfig = {
 	btcMappingContractId: 'vsc1BkWohDf5fPcwn7V9B9ar6TyiWc3A2ZGJ4t',
 	gatewayAccount: 'vsc.gateway',
 	gqlUrl: 'https://api.vsc.eco',
+	// Three operators: a BTC deposit address is checked against vault keys two
+	// of them agree on (sdk btcDepositAddress.ts).
+	gqlUrls: [
+		'https://magi-test.techcoderx.com',
+		'https://api-testnet.okinoko.io',
+		'https://testnet.magi.milohpr.com'
+	],
 	hiveAssetName: 'TESTS',
 	hbdAssetName: 'TBD',
 	referral: null,
