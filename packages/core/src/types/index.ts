@@ -1,104 +1,87 @@
-export type SwapAsset = 'HIVE' | 'HBD' | 'BTC';
+/**
+ * Assets and network settings of the 0.0.x API, kept so existing code still
+ * compiles. The SDK (0.1) reads only `network` and `referral` from a
+ * `MagiConfig`: nodes and contracts are picked the way OsaSwap picks them
+ * (see @vsc.eco/crosschain-sdk), so the values below are what OsaSwap uses
+ * today, for reference.
+ */
 
-export type DestinationChain = 'HIVE' | 'BTC';
+/** The assets `CoinAmount` knows. New Magi tokens are plain strings in the
+ *  SDK's `assets()`, not members of this union. */
+export type SwapAsset = 'HIVE' | 'HBD' | 'BTC' | 'ETH' | 'USDC';
+
+/** Where a swap's output is paid out, as the DEX router names it. */
+export type DestinationChain = 'HIVE' | 'BTC' | 'ETH';
 
 export interface MagiConfig {
 	network: 'vsc-mainnet' | 'vsc-testnet';
 	dexRouterContractId: string;
 	btcMappingContractId: string;
 	gatewayAccount: string;
-	/** Single GraphQL base URL. Legacy — prefer `gqlUrls` for failover. */
+	/** Not read by the SDK since 0.1 (OsaSwap's node pick decides). */
 	gqlUrl?: string;
-	/** Ordered list of GraphQL base URLs. First entry is tried first; on any
-	 *  network/parse/GraphQL error the next entry is tried. The SDK appends
-	 *  `/api/v1/graphql` to each. When set, takes precedence over `gqlUrl`. */
+	/** Not read by the SDK since 0.1 (OsaSwap's node pick decides). */
 	gqlUrls?: string[];
+	/** Not read by the SDK since 0.1 (OsaSwap's node pick decides). */
 	indexerUrl?: string;
 	hiveAssetName?: string;
 	hbdAssetName?: string;
+	/** The integrator's fee. Since 0.1 it is charged on EVERY swap (the
+	 *  router takes it once, at the HBD point); `usdThreshold` is not read. */
 	referral?: ReferralConfig | null;
-	/** BTC mapping bot URL for deposit-address generation. */
+	/** Not read by the SDK since 0.1 (OsaSwap's mapping-bot address is used). */
 	mappingBotUrl?: string;
 }
 
 export interface ReferralConfig {
+	/** The Hive account that receives the fee (`name`, `@name` or `hive:name`). */
 	beneficiary: string;
+	/** Basis points, 1-1000 (the router's cap). */
 	bps: number;
+	/** 0.0.x only. Not read since 0.1: the fee applies to every swap. */
 	usdThreshold?: number;
 }
 
-/**
- * Default mainnet config — contract IDs confirmed against
- * altera-app/src/client.ts and altera-app/src/lib/constants.ts as of
- * commit 3730e52.
- */
+/** Mainnet, as OsaSwap runs it (its dexRouterIds.ts, constants.ts,
+ *  nodeSelection/env.ts). */
 export const MAINNET_CONFIG: MagiConfig = {
 	network: 'vsc-mainnet',
 	dexRouterContractId: 'vsc1Brvi4YZHLkocYNAFd7Gf1JpsPjzNnv4i45',
 	btcMappingContractId: 'vsc1BdrQ6EtbQ64rq2PkPd21x4MaLnVRcJj85d',
 	gatewayAccount: 'vsc.gateway',
-	gqlUrl: 'https://api.vsc.eco',
-	gqlUrls: [
-		'https://api.vsc.eco',
-		'https://vsc.techcoderx.com',
-		'https://api.okinoko.io',
-		'https://magi.milohpr.com'
-	],
-	indexerUrl: 'https://indexer.magi.milohpr.com',
+	gqlUrl: 'https://api.okinoko.io',
+	gqlUrls: ['https://api.okinoko.io', 'https://vsc.techcoderx.com', 'https://magi.milohpr.com'],
+	indexerUrl: 'https://api.okinoko.io/hasura',
 	hiveAssetName: 'HIVE',
 	hbdAssetName: 'HBD',
 	referral: null,
 	mappingBotUrl: 'https://btc.magi.milohpr.com'
 };
 
+/** Testnet, as OsaSwap runs it. */
 export const TESTNET_CONFIG: MagiConfig = {
 	network: 'vsc-testnet',
-	dexRouterContractId: 'vsc1BmjY9JwFQyvRwYhLpiXFCYeUqxmU8ykrAM',
+	dexRouterContractId: 'vsc1Bens5nrhnbbHEUftCWaLPYegDx9LGLXEUP',
 	btcMappingContractId: 'vsc1BkWohDf5fPcwn7V9B9ar6TyiWc3A2ZGJ4t',
 	gatewayAccount: 'vsc.gateway',
-	gqlUrl: 'https://api.vsc.eco',
-	// Three operators: a BTC deposit address is checked against vault keys two
-	// of them agree on (sdk btcDepositAddress.ts).
+	gqlUrl: 'https://magi-test.techcoderx.com',
 	gqlUrls: [
 		'https://magi-test.techcoderx.com',
 		'https://api-testnet.okinoko.io',
 		'https://testnet.magi.milohpr.com'
 	],
+	indexerUrl: 'https://api-testnet.okinoko.io/hasura',
 	hiveAssetName: 'TESTS',
 	hbdAssetName: 'TBD',
 	referral: null,
 	mappingBotUrl: 'https://btc.testnet.magi.milohpr.com'
 };
 
-/** Decimal places per asset. BTC = 8 (sats), HIVE/HBD = 3 (milli). */
+/** Decimal places per asset (smallest units: milli-HIVE/HBD, sats, wei, USDC's 6). */
 export const ASSET_DECIMALS: Record<SwapAsset, number> = {
 	HIVE: 3,
 	HBD: 3,
-	BTC: 8
+	BTC: 8,
+	ETH: 18,
+	USDC: 6
 };
-
-export interface PoolDepths {
-	contractId: string;
-	asset0: string;
-	asset1: string;
-	reserve0: bigint;
-	reserve1: bigint;
-}
-
-export interface SwapCalcResult {
-	baseFee: bigint;
-	clpFee: bigint;
-	totalFee: bigint;
-	expectedOutput: bigint;
-	minAmountOut: bigint;
-	slippageBps: number;
-	/** Set on two-hop swaps. Hop1 takes its fees in the intermediate
-	 *  asset (e.g. HBD), separately from the top-level fee fields which
-	 *  always represent the final hop in `assetOut` units. */
-	hop1Fee?: {
-		asset: string;
-		baseFee: bigint;
-		clpFee: bigint;
-		totalFee: bigint;
-	};
-}

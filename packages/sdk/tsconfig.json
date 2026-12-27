@@ -1,9 +1,27 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "noEmit": true,
+    "allowJs": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["svelte", "vite/client", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "$lib/auth/reown": ["../widget/shims/headless/reown.ts"],
+      "$lib/auth/reown/reconnect": ["../widget/shims/headless/reconnect.ts"],
+      "$app/environment": ["../widget/shims/headless/app-environment.ts"],
+      "$lib/*": ["../widget/osaswap/src/lib/*"],
+      "$lib": ["../widget/osaswap/src/lib"],
+      "$src/*": ["../widget/osaswap/src/*"],
+      "$routes/*": ["../widget/osaswap/src/routes/*"],
+      "$houdini": ["../widget/shims/houdini.ts"],
+      "$app/navigation": ["../widget/shims/app-navigation.ts"],
+      "$app/state": ["../widget/shims/app-state.ts"],
+      "$env/dynamic/public": ["../widget/shims/env-public.ts"],
+      "@sveltejs/kit": ["../widget/shims/sveltekit.ts"],
+      "osaswap-shims/*": ["../widget/shims/*"]
+    }
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "tests"]
+  "files": ["src/index.ts", "src/patched.d.ts", "src/gql-raw.d.ts"],
+  "include": ["tests/**/*.ts"]
 }

@@ -1,3 +1,8 @@
 packages:
   - 'packages/*'
   - 'examples/*'
+# Supply chain: a version must be a day old, no git/tarball subdependencies,
+# and no install from a publisher that lost its trust signal.
+minimumReleaseAge: 1440
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
