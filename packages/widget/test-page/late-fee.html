@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host page</title>
+<script type="module" src="/dist/osaswap-swap.js"></script>
+</head>
+<body style="margin:0;padding:24px;background:#111">
+<div id="slot"></div>
+<script type="module">
+	// A framework that inserts the element first and binds its attributes a
+	// moment later, while the app chunk is still loading.
+	const el = document.createElement('osaswap-swap');
+	el.style.cssText = 'max-width:600px;display:block';
+	document.getElementById('slot').appendChild(el);
+	setTimeout(() => {
+		el.setAttribute('fee-account', 'altera.app');
+		el.setAttribute('fee-bps', '25');
+		el.setAttribute('fee-label', 'Late fee');
+	}, 0);
+</script>
+</body>
+</html>

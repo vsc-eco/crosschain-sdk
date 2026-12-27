@@ -1,0 +1,70 @@
+/*
+ * The embed's own frame, in place of AltShell's page (which fills the window).
+ * Everything inside is OsaSwap's styles, scoped to .osaswap-widget at build.
+ * Integrators may set:
+ *   --osaswap-radius   corner radius of the dark panel (default 28px)
+ *   --osaswap-padding  space around the card (default 24px 16px)
+ */
+.osaswap-widget.osa-embed {
+	display: block;
+	position: relative;
+	width: 100%;
+	/* No containment, transform or filter here: OsaSwap's dialogs are
+	   position: fixed and must stay relative to the viewport, as on the site. */
+}
+.osaswap-widget .alt-page.osa-embed-page {
+	min-height: 0;
+	border-radius: var(--osaswap-radius, 28px);
+}
+.osaswap-widget.osa-embed-bare .alt-page.osa-embed-page {
+	background: transparent;
+}
+.osaswap-widget .osa-embed-main {
+	position: relative;
+	width: 100%;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: var(--osaswap-padding, 24px 16px);
+	box-sizing: border-box;
+}
+/* What the host page passes down stops at the card: osaswap.com's <html>
+   gives the card these, and OsaSwap's own root rule does not set them (it sets
+   the font family, weight, style, letter-spacing, line-height and colour).
+   Without this a page with body { text-align: center } or a 20px root size
+   reaches every element that inherits them, the letter-spacing (.01em)
+   included. Visibility is left alone: a page may hide its own wrapper. */
+.osaswap-widget.osa-embed,
+.osaswap-widget.osa-layer {
+	font-size: 16px;
+	font-variant: normal;
+	text-align: start;
+	text-indent: 0;
+	text-transform: none;
+	text-shadow: none;
+	white-space: normal;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-wrap: normal;
+	hyphens: manual;
+	direction: ltr;
+	/* osaswap.com sets none (native controls draw in the browser's default). */
+	color-scheme: normal;
+}
+/* The portal layer (dialogs, drawers) sits on <body> and draws over the page. */
+.osaswap-widget.osa-layer {
+	position: static;
+	width: 0;
+	height: 0;
+}
+/* In the top layer (a manual popover): none of the popover's own box. The
+   colour is not set here: OsaSwap's root rule gives it (an `inherit` here
+   took the host page's text colour instead, black on a light page). */
+.osaswap-widget.osa-layer:popover-open {
+	position: fixed;
+	inset: 0 auto auto 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: visible;
+	background: transparent;
+}
