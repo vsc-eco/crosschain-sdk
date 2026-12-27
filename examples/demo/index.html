@@ -1,58 +1,154 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Magi QuickSwap — SDK demo</title>
+		<title>OsaSwap SDK: cross-chain swaps for your app</title>
+		<meta
+			name="description"
+			content="osaswap.com's swap for your app: HIVE, HBD, BTC, ETH, USDC and every Magi token. A widget in one script tag, a React component, or a headless SDK, with your own fee."
+		/>
 		<style>
+			:root {
+				--accent: #7b74ff;
+				--accent-2: #5b54e0;
+				--radius: 14px;
+				font-family: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+			}
+			[data-theme='dark'] {
+				color-scheme: dark;
+				--bg: #07070d;
+				--bg-glow: #1b1430;
+				--panel: rgba(255, 255, 255, 0.035);
+				--panel-solid: #12111c;
+				--line: rgba(255, 255, 255, 0.11);
+				--text: #ecebf5;
+				--muted: #9a98b0;
+				--code-bg: rgba(0, 0, 0, 0.45);
+				--warn-bg: rgba(245, 165, 36, 0.09);
+				--warn-line: rgba(245, 165, 36, 0.35);
+				--warn: #f5a524;
+				--bad: #ff6b6b;
+				--good: #4ad295;
+			}
+			[data-theme='light'] {
+				color-scheme: light;
+				--bg: #f2f1f6;
+				--bg-glow: #e4e1fb;
+				--panel: #ffffff;
+				--panel-solid: #ffffff;
+				--line: rgba(15, 14, 26, 0.12);
+				--text: #0f0e1a;
+				--muted: #5d5b70;
+				--code-bg: #f6f5fb;
+				--warn-bg: #fff6e5;
+				--warn-line: #f0c46b;
+				--warn: #9a6200;
+				--bad: #c62828;
+				--good: #1b8a5a;
+			}
+			* { box-sizing: border-box; }
+			html { scroll-behavior: smooth; }
 			body {
-				font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-				max-width: 720px;
-				margin: 40px auto;
-				padding: 0 16px;
-				color: #0f172a;
+				margin: 0;
+				background: radial-gradient(1200px 620px at 50% -12%, var(--bg-glow) 0%, var(--bg) 62%);
+				background-color: var(--bg);
+				color: var(--text);
+				min-height: 100vh;
+				line-height: 1.5;
 			}
-			h1 { font-size: 24px; margin: 0 0 8px; }
-			p.lede { color: #475569; margin: 0 0 24px; font-size: 14px; }
-			.status-bar {
-				background: #f1f5f9;
-				padding: 12px;
-				border-radius: 8px;
-				margin: 16px 0 24px;
-				font-size: 13px;
-				display: flex;
-				gap: 12px;
-				align-items: center;
-				flex-wrap: wrap;
+			a { color: var(--accent); }
+			code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+			:not(pre) > code { background: var(--code-bg); border: 1px solid var(--line); padding: 1px 5px; border-radius: 6px; }
+			.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+			section { padding: 36px 0; }
+			h2 { font-size: 26px; margin: 0 0 18px; }
+			h3 { font-size: 16px; margin: 0 0 8px; }
+			.center { text-align: center; }
+			.muted { color: var(--muted); }
+
+			/* Hero */
+			.hero { padding: 72px 0 28px; text-align: center; }
+			.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+			.hero h1 { font-size: 52px; line-height: 1.1; margin: 10px 0 14px; letter-spacing: -0.02em; }
+			.hero p { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 26px; }
+			.btn {
+				display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border-radius: 10px;
+				border: 1px solid var(--line); background: var(--panel-solid); color: var(--text);
+				font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
 			}
-			.status-bar button {
-				padding: 4px 10px;
-				border: 1px solid #cbd5e1;
-				background: #fff;
-				border-radius: 4px;
-				cursor: pointer;
-				font-size: 13px;
+			.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+			.btn + .btn { margin-left: 10px; }
+			.btn.small { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+			/* Features */
+			.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+			.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+			.card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+			/* Tabs */
+			.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+			.tabs.centered { justify-content: center; }
+			.tabs button {
+				padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-solid);
+				color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
 			}
-			details { margin-top: 32px; }
-			details code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; }
+			.tabs button[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+			/* Try it */
+			.try { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+			@media (max-width: 900px) { .try { grid-template-columns: 1fr; } }
+			/* Grid items default to their content's width; a long code line would widen the page. */
+			.try > div { min-width: 0; }
+			.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+			.panel + .panel { margin-top: 14px; }
+			.panel h3 { margin-bottom: 4px; }
+			label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+			input[type='text'], input[type='password'], input[type='number'], select {
+				width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
+				background: var(--code-bg); color: var(--text); font: inherit; font-size: 14px;
+			}
+			.seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+			.seg button {
+				padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+				color: var(--text); font: inherit; font-size: 13px; cursor: pointer;
+			}
+			.seg button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+			.check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); margin-top: 8px; }
+			.note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+			.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+			.warn b { color: var(--warn); }
+			.bad { color: var(--bad); font-size: 13px; margin: 6px 0 0; }
+			.good { color: var(--good); font-size: 13px; margin: 6px 0 0; }
+			.stage { border: 1px dashed var(--line); border-radius: var(--radius); padding: 8px 0; min-height: 420px; }
+			.stage-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: center; margin: 4px 0 0; }
+			.log { font-size: 13px; margin-top: 12px; color: var(--muted); }
+			.log div { padding: 3px 0; border-bottom: 1px solid var(--line); }
+			.mainnet { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+			/* Code */
+			.code { position: relative; }
+			.code pre {
+				margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--line);
+				font-size: 12.8px; line-height: 1.55; overflow-x: auto; white-space: pre;
+			}
+			.code .btn { position: absolute; top: 8px; right: 8px; }
+			.blurb { color: var(--muted); margin: 0 0 12px; max-width: 860px; }
+
+			/* Docs */
+			.docs h3 { font-size: 18px; margin: 28px 0 8px; }
+			.docs p, .docs li { color: var(--text); font-size: 14.5px; }
+			.docs ul { padding-left: 20px; }
+			table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0; }
+			th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+			th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+			.table-scroll { overflow-x: auto; }
+			footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+			footer a { margin-right: 16px; }
 		</style>
 	</head>
 	<body>
-		<h1>Magi QuickSwap — SDK demo</h1>
-		<p class="lede">
-			Embedded <code>@vsc.eco/crosschain-widget</code> driving <code>@vsc.eco/crosschain-sdk</code> against
-			mainnet. Same scope as Altera's QuickSwap card: HIVE/HBD → HIVE/HBD/BTC.
-		</p>
 		<div id="root"></div>
-		<details>
-			<summary>What this demo proves</summary>
-			<ul>
-				<li>Widget renders and mounts in a plain HTML page (zero framework imports beyond React).</li>
-				<li>Preview math updates live against real pool depths from <code>api.vsc.eco</code>.</li>
-				<li>Ops are built via <code>@vsc.eco/crosschain-sdk</code> — same JSON shape Altera broadcasts.</li>
-				<li>Signing handoff to Aioha (Keychain / HiveSigner / HiveAuth / PeakVault / Ledger) is wired.</li>
-			</ul>
-		</details>
 		<script type="module" src="/src/main.tsx"></script>
 	</body>
 </html>
