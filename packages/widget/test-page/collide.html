@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Host with its own wallet sessions</title>
+<script>
+	// The host's own sessions, as a dapp running Aioha + AppKit/wagmi would
+	// have them. The widget must neither read nor change any of these.
+	window.__hostKeys = {
+		aiohaUsername: 'hostuser',
+		aiohaProvider: 'keychain',
+		aiohaPubKey: 'STM-host',
+		last_connection: 'reown',
+		'@appkit/connection_status': 'connected',
+		'@appkit/eip155:connected_connector_id': 'host.connector',
+		'wagmi.recentConnectorId': '"host.connector"',
+		'wagmi.store': '{"state":{"connections":{"__type":"Map","value":[]},"chainId":1,"current":null},"version":2}',
+		'altera-swap-selection-page': '{"fromCoin":"btc","fromNetwork":"btc_mainnet","toCoin":"hbd","toNetwork":"magi"}'
+	};
+	for (const [k, v] of Object.entries(window.__hostKeys)) localStorage.setItem(k, v);
+</script>
+</head>
+<body style="font-family: Georgia, serif; background: #f2f3f5; padding: 24px">
+<h3>Host with its own wallet sessions</h3>
+<script type="module" src="/dist/osaswap-swap.js"></script>
+<osaswap-swap fee-account="altera.app" fee-bps="25" style="max-width: 600px; display: block"></osaswap-swap>
+</body>
+</html>

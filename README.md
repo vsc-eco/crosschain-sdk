@@ -1,215 +1,79 @@
-# Magi SDK
+# Magi cross-chain SDK
 
-Embeddable cross-chain swap widget for the Magi (VSC) DEX. Supports HIVE, HBD, and BTC swaps — mainnet to mainnet.
+OsaSwap's swaps for other apps: the swap card for your site, or the same swaps with no UI for apps and bots. HIVE, HBD, BTC, ETH, USDC and the Magi tokens, between Hive, Magi, Bitcoin and Ethereum.
 
-Built for **Hive Keychain**, **Peakd**, **Ecency**, and any app that wants to offer cross-chain swaps.
+Both packages are built from OsaSwap's own code: `packages/widget/osaswap/` is a byte-for-byte copy of osaswap.com's source at one commit (`OSASWAP_COMMIT`). What they quote, refuse and ask the wallet to sign is what osaswap.com does for the same swap, and new Magi tokens appear without a new release.
 
 ## Packages
 
-| Package | Description |
+| Package | |
 |---|---|
-| `@vsc.eco/crosschain-core` | Swap math (CLP curve), operation builders, types. Zero dependencies. |
-| `@vsc.eco/crosschain-sdk` | Pool/price/balance providers, `quickSwap()` orchestrator, mapping bot client. |
-| `@vsc.eco/crosschain-widget` | React component + `<magi-quickswap>` web component. Drop-in swap UI. |
+| [`@vsc.eco/crosschain-widget`](packages/widget) | OsaSwap's swap card: `<osaswap-swap>` (one script tag) and a React component. |
+| [`@vsc.eco/crosschain-sdk`](packages/sdk) | The same swaps with no UI: quotes, checks, the operations to sign, Bitcoin deposit addresses. |
+| [`@vsc.eco/crosschain-core`](packages/core) | OsaSwap's swap math (pure functions) and the 0.0.x configs and types. |
 
-## Swap Paths
+## Which one
 
-All swaps are mainnet → mainnet. The Magi L2 is used internally for routing — users don't interact with it directly.
-
-| From | To | How it works |
-|---|---|---|
-| HIVE → HBD | Deposit to Magi, swap, withdraw to Hive L1 |
-| HIVE → BTC | Deposit to Magi, two-hop swap (HIVE→HBD→BTC), bridge out to BTC address |
-| HBD → HIVE | Deposit to Magi, swap, withdraw to Hive L1 |
-| HBD → BTC | Deposit to Magi, swap, bridge out to BTC address |
-| BTC → HIVE | User sends BTC to a generated deposit address, mapping bot swaps + delivers HIVE |
-| BTC → HBD | User sends BTC to a generated deposit address, mapping bot swaps + delivers HBD |
-
-## Integration Paths
-
-### 1. React app (Ecency, custom frontends)
-
-```tsx
-import { MagiQuickSwap } from '@vsc.eco/crosschain-widget';
-
-<MagiQuickSwap
-  aioha={aiohaInstance}
-  username="lordbutterfly"
-  keyType={KeyTypes.Active}  // from @aioha/aioha
-  onSuccess={(txId) => console.log('Swap broadcast:', txId)}
-/>
-```
-
-### 2. Web component (Peakd / Vue / vanilla JS)
+| You want | Use |
+|---|---|
+| A swap on your page, nothing to build | `<osaswap-swap fee-account="yourapp" fee-bps="25">` ([widget](packages/widget)) |
+| The swap inside a React app | `<OsaSwap feeAccount="yourapp" feeBps={25} />` ([widget](packages/widget)) |
+| The swap in an app that already logs users in | `<OsaSwap aioha={aioha} />`, or `username` + `onBroadcast` for any signer ([widget](packages/widget#your-apps-login)) |
+| A light page | `theme="light"` ([widget](packages/widget)) |
+| Your own UI, a wallet's swap tab, a bot | `createMagi({ fee }).quote() / check() / buildSwap()` ([sdk](packages/sdk)) |
+| Swaps paid with Bitcoin from any wallet | `createMagi().btcSwapAddress()` ([sdk](packages/sdk)) |
 
 ```html
-<script type="module">
-  import '@vsc.eco/crosschain-widget/webcomponent';
-</script>
-
-<magi-quickswap id="swap"></magi-quickswap>
-
-<script>
-  const el = document.getElementById('swap');
-  // Object props MUST be set as JS properties, not HTML attributes
-  el.aioha = yourAiohaInstance;
-  el.username = 'lordbutterfly';
-  el.keyType = KeyTypes.Active;
-  el.onSuccess = (txId) => console.log(txId);
-</script>
+<script type="module" src="/path/to/osaswap-swap.js"></script>
+<osaswap-swap fee-account="yourapp" fee-bps="25"></osaswap-swap>
 ```
 
-### 3. SDK only — no UI (Keychain extension swap tab)
-
 ```ts
-import { createMagi, CoinAmount } from '@vsc.eco/crosschain-sdk';
+import { createMagi } from '@vsc.eco/crosschain-sdk';
 
-const magi = createMagi();
-
-// Build the ops, sign and broadcast yourself
-const { ops, preview } = await magi.buildQuickSwap({
-  username: 'lordbutterfly',
-  assetIn: 'HBD',
-  amountIn: CoinAmount.fromDecimal('10', 'HBD'),
-  assetOut: 'BTC',
-  recipient: 'bc1q5hnuykyu0ejkwktheh5mq2v9dp2y3674ep0kss',
-  slippageBps: 100
+const magi = createMagi({ fee: { account: 'yourapp', bps: 25 } });
+const { ops, keyType } = await magi.buildSwap({
+  username: 'alice',
+  from: { asset: 'hbd', network: 'hive' },
+  to: { asset: 'btc', network: 'btc' },
+  amount: '10',
+  recipient: 'bc1q...'
 });
-
-// ops = [transferOp, customJsonOp] — broadcast with your own signer
+// sign and broadcast `ops` with your wallet, or pass `aioha` and call swap()
 ```
 
-### 4. BTC deposit flow (no wallet connection needed)
+## Routes
 
-```ts
-const magi = createMagi();
-
-const { address } = await magi.getBtcDepositAddress({
-  recipient: 'lordbutterfly',  // Hive account to receive
-  assetOut: 'HIVE',            // or 'HBD'
-  destinationChain: 'HIVE'
-});
-
-// address = bc1q... — user sends BTC here from any wallet
-// Mapping bot watches the deposit and delivers HIVE/HBD to the recipient
-```
-
-### 5. Direct signer (Peakd, Keychain-only apps, backends)
-
-For hosts that don't use Aioha, pass an `onBroadcast` callback instead. The widget still builds the ops, simulates, and tightens `rc_limit` — your callback only signs and broadcasts, using whatever pipeline the host already has (Keychain's `requestBroadcast`, `@hiveio/dhive`, etc.). `onBroadcast` takes precedence over `aioha` when both are set.
-
-```tsx
-import { MagiQuickSwap } from '@vsc.eco/crosschain-widget';
-import { Client, PrivateKey, type Operation } from '@hiveio/dhive';
-
-const client = new Client('https://api.hive.blog');
-const key = PrivateKey.fromString(activeWif); // load from env / secret store
-
-<MagiQuickSwap
-  username="alice"
-  onBroadcast={async (ops) => {
-    const result = await client.broadcast.sendOperations(ops as Operation[], key);
-    return { txId: result.id };
-  }}
-/>
-```
-
-For a Keychain-only app, swap the dhive body for `window.hive_keychain.requestBroadcast(...)` and resolve `{ txId }` from the callback. Never accept a user-typed private key into a browser widget — load keys in a trusted context only.
-
-## Props
-
-### `<MagiQuickSwap>` / `<magi-quickswap>`
-
-| Prop | Type | Required | Description |
-|---|---|---|---|
-| `aioha` | AiohaLike | For HIVE/HBD input | Aioha instance for signing. Not needed for BTC input or when `onBroadcast` is provided. |
-| `onBroadcast` | (ops, keyType) => Promise<{ txId }> | No | Bring-your-own signer. Takes precedence over `aioha`. Lets non-Aioha hosts (Peakd, Keychain, backends) plug into the widget — the widget still handles build + sim + `rc_limit` tightening. |
-| `username` | string | For HIVE/HBD input | Hive username. Widget auto-queries L1 balance when set. |
-| `keyType` | KeyTypes | For signing | Must be `KeyTypes.Active` (transfers require active key). |
-| `config` | MagiConfig | No | Defaults to `MAINNET_CONFIG`. |
-| `defaultAssetIn` | SwapAsset | No | Default: `'HBD'`. |
-| `defaultAssetOut` | SwapAsset | No | Default: `'BTC'`. |
-| `defaultSlippageBps` | number | No | Default: `100` (1%). |
-| `availableBalance` | bigint | No | Override auto-queried balance (smallest units). |
-| `pools` | PoolProvider | No | Custom pool data source. Defaults to Magi indexer. |
-| `prices` | PriceProvider | No | Custom USD prices. Defaults to pool-derived (HBD=$1 peg). |
-| `onSuccess` | (txId: string) => void | No | Called after successful broadcast. |
-| `onError` | (err: Error) => void | No | Called on failure. |
-| `className` | string | No | Extra CSS class on the root element. |
-
-## Theming
-
-The widget uses CSS custom properties scoped to `.magi-quickswap`. Override any `--magi-*` variable to match your host app.
-
-Default is a neutral light theme. An Altera dark theme is available:
-
-```ts
-import '@vsc.eco/crosschain-widget/themes/altera-dark.css';
-```
-
-### Variables
-
-| Variable | Default | Description |
+| Paid with | Widget | SDK |
 |---|---|---|
-| `--magi-card-bg` | `#ffffff` | Card background |
-| `--magi-card-border` | `#e2e5e9` | Card border |
-| `--magi-card-shadow` | subtle shadow | Card shadow |
-| `--magi-accent` | `#4f46e5` | Primary accent (buttons, highlights) |
-| `--magi-accent-hover` | `#4338ca` | Accent hover state |
-| `--magi-green` | `#16a34a` | Success color |
-| `--magi-red` | `#dc2626` | Error color |
-| `--magi-text` | `#111827` | Primary text |
-| `--magi-text-secondary` | `#4b5563` | Secondary text |
-| `--magi-text-muted` | `#9ca3af` | Muted text |
-| `--magi-field-bg` | `#f3f4f6` | Input field background |
-| `--magi-field-border` | `#e5e7eb` | Input field border |
-| `--magi-font` | Inter, system-ui | Font family |
+| HIVE or HBD from a Hive wallet | yes | yes |
+| A Magi balance (any asset) | yes | yes (signed by a Hive account) |
+| BTC from Bitcoin | yes | yes (a deposit address to pay from any wallet) |
+| ETH or USDC from Ethereum | yes | not yet |
 
-## Referral Fee
+Every route pays out on Hive (HIVE, HBD), on Magi (any asset, Magi tokens included), on Bitcoin (BTC) or on Ethereum (ETH, USDC). The minimums, the refusals and what happens to a swap that does not complete are OsaSwap's; the package READMEs list them.
 
-Integrators can earn a referral fee on outbound BTC swaps by passing a referral config:
+## Your fee
 
-```ts
-import { MAINNET_CONFIG } from '@vsc.eco/crosschain-sdk';
-
-const config = {
-  ...MAINNET_CONFIG,
-  referral: {
-    beneficiary: 'hive:yourapp',
-    bps: 25  // 0.25%
-  }
-};
-
-<MagiQuickSwap config={config} ... />
-```
-
-The referral fee only applies when:
-- Output asset is BTC (not HIVE or HBD)
-- `destination_chain` is set
-- Input USD value meets the optional `usdThreshold`
+Set an account and a rate: `fee-account` / `fee-bps` on the widget, `fee: { account, bps }` in the SDK. It is charged on every swap, as OsaSwap charges its own: the router takes it once, at the HBD point of the route. 1 to 1000 bps. The account must be an existing Hive account.
 
 ## Development
 
 ```bash
 pnpm install
-pnpm build        # build all packages
-pnpm test         # run all tests (includes live API tests)
-pnpm demo         # start the demo at localhost:5173
+pnpm build        # every package
+pnpm test         # offline; MAGI_LIVE=1 pnpm test adds the mainnet read-only tests
+pnpm typecheck
+pnpm demo         # the SDK page at localhost:5173
+pnpm site         # the SDK page as a static site: examples/demo/dist (serve it from any static host)
 ```
 
-## Architecture
+Updating to a newer OsaSwap: `node scripts/sync-osaswap.mjs --repo <OsaSwap clone (vsc-eco/altera-app)> --ref <commit>`, then build and test. The widget's changes to OsaSwap live in `packages/widget/shims/` and are re-applied on every build; a change on OsaSwap's side that one of them no longer matches fails the build. Then run `packages/sdk/ab/ab-osaswap.mjs`: it compares the SDK with osaswap.com, and the widget with the SDK, path by path, with wallet stubs that sign nothing (see the SDK README), and `packages/sdk/ab/style-diff.mjs`, which compares the widget's computed styles with osaswap.com's element by element.
 
-```
-@vsc.eco/crosschain-core          Pure math + op builders. No network calls.
-    ↓
-@vsc.eco/crosschain-sdk           Pool, price, balance providers. quickSwap orchestrator.
-    ↓
-@vsc.eco/crosschain-widget        React component + web component. UI layer.
-```
+## Nodes
 
-The SDK queries:
-- **Magi indexer** (`indexer.magi.milohpr.com`) for pool reserves
-- **Hive API** (`api.hive.blog`) for L1 balances
-- **Mapping bot** (`btc.magi.milohpr.com`) for BTC deposit addresses
+The packages use OsaSwap's node lists (Magi API, indexer, Hive) and its node pick: the freshest, fastest node that serves contract state, never one behind the chain tip. The Bitcoin deposit addresses come from the BTC mapping bot and are accepted only when the BTC mapping contract's active key names them. Every node and the mapping bot answer browsers directly: no proxy needed.
 
-All endpoints have `Access-Control-Allow-Origin: *` — no proxy needed.
+## License
+
+MIT. See [LICENSE.md](LICENSE.md).

@@ -4,11 +4,11 @@ import { ASSET_DECIMALS, type SwapAsset } from '../types/index.js';
  * Integer-safe amount for a Magi-supported asset.
  *
  * `raw` is the smallest-unit value (e.g. sats for BTC, milli-HIVE for HIVE).
- * `asset` is one of HIVE, HBD, BTC. Decimals are fixed per asset.
+ * `asset` is one of the `SwapAsset` names. Decimals are fixed per asset.
  *
- * Mirrors the semantics of altera-app's `CoinAmount` for the three assets we
- * care about — we intentionally drop the stablecoin/sats display variants,
- * conversion helpers, and formatting polish because the SDK doesn't do UI.
+ * The 0.0.x amount type, kept for existing code. OsaSwap's own `CoinAmount`
+ * (in the copy) is what the SDK uses inside; this one only carries amounts
+ * into the 0.0.x calls (`buildQuickSwap`).
  */
 export class CoinAmount {
 	readonly asset: SwapAsset;

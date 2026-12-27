@@ -1,0 +1,126 @@
+[
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet maps window.ethereum to wagmi's \"injected\" connector and keeps EIP-6963 rdns",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet Reown not started: returns the result and leaves wagmi's own \"disconnected\" flag",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet leaves the wallet it is signing with connected until the send is done",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet still sweeps a different wallet that connects mid-send",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet Reown running: disconnects a connection the send created, also one arriving late",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet Hive login (the deposit page): a Reown connection already there is cleared too (it would become the login after a Hive logout)",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet keepExisting: never touches the user's own Reown connection, nor flags a wallet that is the login",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/auth/sideWallet.test.ts > withSideWallet a failed send still cleans up and its error reaches the caller",
+		"why": "The test replaces the page's global localStorage. In the embed, OsaSwap's code (and every bundled wallet library) uses the widget's own namespaced storage (shims/storage.ts), so the test's stand-in is never read and assigning it throws."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > resolveNodeUrl precedence manual mode + manual key beats auto cache",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > resolveNodeUrl precedence legacy migration: manual key set + no mode key → manual",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > resolveNodeUrl precedence autoSelectedNodeUrl ignores manual override (cache → env first)",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > refreshNode probes and writes cache + timestamp when stale",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > orderedNodeUrls never repeats the selected node",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > orderedNodeUrls gqlEndpoints appends the service path to every node",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > network scoping defaults to mainnet and follows the network toggle",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > network scoping scopes the Hive node and its cache by network too",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > network scoping resolves testnet nodes when the toggle is set",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > network scoping keeps the two networks' auto caches apart",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > network scoping probes per network",
+		"why": "Node overrides and the network toggle are stored settings in OsaSwap (its Preferences page). The embed fixes them (shims/storage.ts FIXED): the network is the element's (or createMagi's), and nodes are always picked automatically, as OsaSwap's default."
+	},
+	{
+		"test": "osaswap/src/lib/magiTransactions/bitcoin/depositAddress.test.ts > verifiedBtcDepositAddress the bot's address for the active generation: shown",
+		"why": "The test pins the request to OsaSwap's own server route (/api/gql with x-gql-upstream). An embed has no OsaSwap server: shims/fetch.ts answers that route by calling the node itself. The same four cases run through the embed in tests/btc-deposit-address.test.ts."
+	},
+	{
+		"test": "osaswap/src/lib/magiTransactions/bitcoin/depositAddress.test.ts > verifiedBtcDepositAddress R6-INACTIVE-GEN: an older generation still credited until its purge: refused",
+		"why": "The test pins the request to OsaSwap's own server route (/api/gql with x-gql-upstream). An embed has no OsaSwap server: shims/fetch.ts answers that route by calling the node itself. The same four cases run through the embed in tests/btc-deposit-address.test.ts."
+	},
+	{
+		"test": "osaswap/src/lib/magiTransactions/bitcoin/depositAddress.test.ts > verifiedBtcDepositAddress agreed keys with no usable active generation: refused, nothing derived",
+		"why": "The test pins the request to OsaSwap's own server route (/api/gql with x-gql-upstream). An embed has no OsaSwap server: shims/fetch.ts answers that route by calling the node itself. The same four cases run through the embed in tests/btc-deposit-address.test.ts."
+	},
+	{
+		"test": "osaswap/src/lib/magiTransactions/bitcoin/depositAddress.test.ts > verifiedBtcDepositAddress any other address, or another instruction's: refused",
+		"why": "The test pins the request to OsaSwap's own server route (/api/gql with x-gql-upstream). An embed has no OsaSwap server: shims/fetch.ts answers that route by calling the node itself. The same four cases run through the embed in tests/btc-deposit-address.test.ts."
+	},
+	{
+		"test": "osaswap/src/lib/sendswap/utils/swapFeeRows.test.ts > swapFeeRows: the rows names the four fees and the total, in order",
+		"why": "The fee row is labelled 'OsaSwap fee' on osaswap.com. In the embed the fee is the integrator's, so the row carries the integrator's label (patches.ts; default 'App fee')."
+	},
+	{
+		"test": "osaswap/src/lib/sendswap/utils/swapFeeRows.test.ts > swapFeeRows: the rows no OsaSwap fee: the row says Free and adds nothing",
+		"why": "The fee row is labelled 'OsaSwap fee' on osaswap.com. In the embed the fee is the integrator's, so the row carries the integrator's label (patches.ts; default 'App fee')."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > resolveNodeUrl precedence auto cache wins over env default",
+		"why": "A stored automatic node pick is used only when it is one of the nodes the picker chooses from (shims/storage.ts knownPick): in an embed it sits in the host origin's storage, writable by any of its scripts. These tests store a made-up node."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > resolveNodeUrl precedence explicit auto mode is respected even if a legacy key lingers",
+		"why": "A stored automatic node pick is used only when it is one of the nodes the picker chooses from (shims/storage.ts knownPick): in an embed it sits in the host origin's storage, writable by any of its scripts. These tests store a made-up node."
+	},
+	{
+		"test": "osaswap/src/lib/nodeSelection/select.test.ts > refreshNode skips probing when cache is fresh",
+		"why": "A stored automatic node pick is used only when it is one of the nodes the picker chooses from (shims/storage.ts knownPick): in an embed it sits in the host origin's storage, writable by any of its scripts. These tests store a made-up node."
+	},
+	{
+		"test": "osaswap/src/lib/vscQuery.test.ts > gives every row of one id as the node sent it",
+		"why": "The test's node is https://node, which the embed's /api/gql refuses: it posts only to OsaSwap's listed nodes (shims/fetch.ts, tests/fetch.test.ts)."
+	},
+	{
+		"test": "osaswap/src/lib/vscQuery.test.ts > throws on an error or an empty answer",
+		"why": "The test's node is https://node, which the embed's /api/gql refuses: it posts only to OsaSwap's listed nodes (shims/fetch.ts, tests/fetch.test.ts)."
+	},
+	{
+		"test": "osaswap/src/lib/migrate/state.test.ts > (file)",
+		"why": "It tests the token migration page together with calls.ts, which the embed does not ship: only the page's reading half is copied, for the token logos, and that is off with no files address set (shims/env-public.ts)."
+	}
+]

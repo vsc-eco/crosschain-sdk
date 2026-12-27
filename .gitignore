@@ -4,3 +4,5 @@ dist/
 .DS_Store
 .vite/
 coverage/
+# ab-osaswap.mjs results
+packages/sdk/ab/*.out.json

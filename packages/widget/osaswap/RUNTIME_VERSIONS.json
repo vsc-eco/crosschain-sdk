@@ -1,0 +1,1609 @@
+{
+ "@adraffy/ens-normalize": [
+  "1.11.1"
+ ],
+ "@aioha/aioha": [
+  "1.8.5"
+ ],
+ "@aioha/ledger-app-hive": [
+  "0.0.3"
+ ],
+ "@aioha/tx-digest": [
+  "2.0.2"
+ ],
+ "@aninest/extensions": [
+  "2.1.3"
+ ],
+ "@babel/runtime": [
+  "7.28.6",
+  "7.29.2"
+ ],
+ "@base-org/account": [
+  "2.4.0"
+ ],
+ "@coinbase/cdp-sdk": [
+  "1.44.0"
+ ],
+ "@coinbase/wallet-sdk": [
+  "4.3.6"
+ ],
+ "@ecency/bytebuffer": [
+  "6.0.0"
+ ],
+ "@ecies/ciphers": [
+  "0.2.6"
+ ],
+ "@ethereumjs/common": [
+  "3.2.0"
+ ],
+ "@ethereumjs/rlp": [
+  "4.0.1"
+ ],
+ "@ethereumjs/tx": [
+  "4.2.0"
+ ],
+ "@ethereumjs/util": [
+  "8.1.0"
+ ],
+ "@exodus/bitcoin-wallet-standard": [
+  "0.0.0"
+ ],
+ "@exodus/bitcoin-wallet-standard-chains": [
+  "0.0.0"
+ ],
+ "@exodus/bitcoin-wallet-standard-core": [
+  "0.0.0"
+ ],
+ "@exodus/bitcoin-wallet-standard-features": [
+  "0.0.0"
+ ],
+ "@floating-ui/core": [
+  "1.7.4"
+ ],
+ "@floating-ui/dom": [
+  "1.7.5"
+ ],
+ "@floating-ui/utils": [
+  "0.2.10"
+ ],
+ "@fontsource-variable/dm-sans": [
+  "5.2.8"
+ ],
+ "@fontsource-variable/noto-sans-mono": [
+  "5.2.10"
+ ],
+ "@gemini-wallet/core": [
+  "0.3.2"
+ ],
+ "@hiveio/dhive": [
+  "1.3.2"
+ ],
+ "@hiveio/wax": [
+  "2.0.2"
+ ],
+ "@internationalized/number": [
+  "3.6.5"
+ ],
+ "@ipld/dag-cbor": [
+  "9.2.5"
+ ],
+ "@jridgewell/gen-mapping": [
+  "0.3.13"
+ ],
+ "@jridgewell/remapping": [
+  "2.3.5"
+ ],
+ "@jridgewell/resolve-uri": [
+  "3.1.2"
+ ],
+ "@jridgewell/sourcemap-codec": [
+  "1.5.5"
+ ],
+ "@jridgewell/trace-mapping": [
+  "0.3.31"
+ ],
+ "@lit-labs/ssr-dom-shim": [
+  "1.5.1"
+ ],
+ "@lit/react": [
+  "1.0.8"
+ ],
+ "@lit/reactive-element": [
+  "2.1.2"
+ ],
+ "@lucide/svelte": [
+  "0.555.0"
+ ],
+ "@metamask/json-rpc-engine": [
+  "10.2.4",
+  "8.0.2"
+ ],
+ "@metamask/json-rpc-middleware-stream": [
+  "7.0.2",
+  "8.0.8"
+ ],
+ "@metamask/object-multiplex": [
+  "2.1.0"
+ ],
+ "@metamask/onboarding": [
+  "1.0.1"
+ ],
+ "@metamask/providers": [
+  "16.1.0",
+  "22.1.1"
+ ],
+ "@metamask/rpc-errors": [
+  "6.4.0",
+  "7.0.2",
+  "7.0.3"
+ ],
+ "@metamask/safe-event-emitter": [
+  "3.1.2"
+ ],
+ "@metamask/sdk": [
+  "0.33.1"
+ ],
+ "@metamask/sdk-analytics": [
+  "0.0.5"
+ ],
+ "@metamask/sdk-communication-layer": [
+  "0.33.1"
+ ],
+ "@metamask/sdk-install-modal-web": [
+  "0.32.1"
+ ],
+ "@metamask/superstruct": [
+  "3.2.1"
+ ],
+ "@metamask/utils": [
+  "11.11.0",
+  "8.5.0",
+  "9.3.0"
+ ],
+ "@msgpack/msgpack": [
+  "3.1.3"
+ ],
+ "@noble/ciphers": [
+  "1.2.1",
+  "1.3.0"
+ ],
+ "@noble/curves": [
+  "1.4.2",
+  "1.8.0",
+  "1.8.1",
+  "1.9.1",
+  "1.9.7"
+ ],
+ "@noble/hashes": [
+  "1.4.0",
+  "1.7.0",
+  "1.7.1",
+  "1.8.0",
+  "2.5.1"
+ ],
+ "@noble/secp256k1": [
+  "1.7.2"
+ ],
+ "@paulmillr/qr": [
+  "0.2.1"
+ ],
+ "@phosphor-icons/webcomponents": [
+  "2.1.5"
+ ],
+ "@reown/appkit": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-adapter-bitcoin": [
+  "1.8.19"
+ ],
+ "@reown/appkit-adapter-wagmi": [
+  "1.8.19"
+ ],
+ "@reown/appkit-common": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-controllers": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-pay": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-polyfills": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-scaffold-ui": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-ui": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-utils": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@reown/appkit-wallet": [
+  "1.7.8",
+  "1.8.19"
+ ],
+ "@safe-global/safe-apps-provider": [
+  "0.18.6"
+ ],
+ "@safe-global/safe-apps-sdk": [
+  "9.1.0"
+ ],
+ "@safe-global/safe-gateway-typescript-sdk": [
+  "3.23.1"
+ ],
+ "@sats-connect/core": [
+  "0.6.5"
+ ],
+ "@sats-connect/make-default-provider-config": [
+  "0.0.10"
+ ],
+ "@sats-connect/ui": [
+  "0.0.6",
+  "0.0.7"
+ ],
+ "@scure/base": [
+  "1.1.9",
+  "1.2.6"
+ ],
+ "@scure/bip32": [
+  "1.4.0",
+  "1.6.2",
+  "1.7.0"
+ ],
+ "@scure/bip39": [
+  "1.3.0",
+  "1.5.4",
+  "1.6.0"
+ ],
+ "@socket.io/component-emitter": [
+  "3.1.2"
+ ],
+ "@solana-program/system": [
+  "0.10.0"
+ ],
+ "@solana-program/token": [
+  "0.9.0"
+ ],
+ "@solana/accounts": [
+  "5.5.1"
+ ],
+ "@solana/addresses": [
+  "5.5.1"
+ ],
+ "@solana/assertions": [
+  "5.5.1"
+ ],
+ "@solana/buffer-layout": [
+  "4.0.1"
+ ],
+ "@solana/codecs": [
+  "5.5.1"
+ ],
+ "@solana/codecs-core": [
+  "2.3.0",
+  "5.5.1"
+ ],
+ "@solana/codecs-data-structures": [
+  "5.5.1"
+ ],
+ "@solana/codecs-numbers": [
+  "2.3.0",
+  "5.5.1"
+ ],
+ "@solana/codecs-strings": [
+  "5.5.1"
+ ],
+ "@solana/errors": [
+  "2.3.0",
+  "5.5.1"
+ ],
+ "@solana/fast-stable-stringify": [
+  "5.5.1"
+ ],
+ "@solana/functional": [
+  "5.5.1"
+ ],
+ "@solana/instruction-plans": [
+  "5.5.1"
+ ],
+ "@solana/instructions": [
+  "5.5.1"
+ ],
+ "@solana/keys": [
+  "5.5.1"
+ ],
+ "@solana/kit": [
+  "5.5.1"
+ ],
+ "@solana/nominal-types": [
+  "5.5.1"
+ ],
+ "@solana/offchain-messages": [
+  "5.5.1"
+ ],
+ "@solana/options": [
+  "5.5.1"
+ ],
+ "@solana/plugin-core": [
+  "5.5.1"
+ ],
+ "@solana/programs": [
+  "5.5.1"
+ ],
+ "@solana/promises": [
+  "5.5.1"
+ ],
+ "@solana/rpc": [
+  "5.5.1"
+ ],
+ "@solana/rpc-api": [
+  "5.5.1"
+ ],
+ "@solana/rpc-parsed-types": [
+  "5.5.1"
+ ],
+ "@solana/rpc-spec": [
+  "5.5.1"
+ ],
+ "@solana/rpc-spec-types": [
+  "5.5.1"
+ ],
+ "@solana/rpc-subscriptions": [
+  "5.5.1"
+ ],
+ "@solana/rpc-subscriptions-api": [
+  "5.5.1"
+ ],
+ "@solana/rpc-subscriptions-channel-websocket": [
+  "5.5.1"
+ ],
+ "@solana/rpc-subscriptions-spec": [
+  "5.5.1"
+ ],
+ "@solana/rpc-transformers": [
+  "5.5.1"
+ ],
+ "@solana/rpc-transport-http": [
+  "5.5.1"
+ ],
+ "@solana/rpc-types": [
+  "5.5.1"
+ ],
+ "@solana/signers": [
+  "5.5.1"
+ ],
+ "@solana/subscribable": [
+  "5.5.1"
+ ],
+ "@solana/sysvars": [
+  "5.5.1"
+ ],
+ "@solana/transaction-confirmation": [
+  "5.5.1"
+ ],
+ "@solana/transaction-messages": [
+  "5.5.1"
+ ],
+ "@solana/transactions": [
+  "5.5.1"
+ ],
+ "@solana/web3.js": [
+  "1.98.4"
+ ],
+ "@sveltejs/acorn-typescript": [
+  "1.0.13"
+ ],
+ "@swc/helpers": [
+  "0.5.18"
+ ],
+ "@tanstack/query-core": [
+  "5.85.5"
+ ],
+ "@tanstack/react-query": [
+  "5.85.5"
+ ],
+ "@types/connect": [
+  "3.4.38"
+ ],
+ "@types/debug": [
+  "4.1.13"
+ ],
+ "@types/deep-freeze-strict": [
+  "1.1.2"
+ ],
+ "@types/estree": [
+  "1.0.8"
+ ],
+ "@types/lodash": [
+  "4.17.24"
+ ],
+ "@types/ms": [
+  "2.1.0"
+ ],
+ "@types/node": [
+  "12.20.55",
+  "24.10.9"
+ ],
+ "@types/prop-types": [
+  "15.7.15"
+ ],
+ "@types/react": [
+  "18.3.28"
+ ],
+ "@types/trusted-types": [
+  "2.0.7"
+ ],
+ "@types/uuid": [
+  "8.3.4"
+ ],
+ "@types/ws": [
+  "7.4.7",
+  "8.18.1"
+ ],
+ "@typescript-eslint/types": [
+  "8.54.0"
+ ],
+ "@wagmi/connectors": [
+  "7.1.5"
+ ],
+ "@wagmi/core": [
+  "3.3.1"
+ ],
+ "@wallet-standard/app": [
+  "1.1.0"
+ ],
+ "@wallet-standard/base": [
+  "1.1.0"
+ ],
+ "@wallet-standard/features": [
+  "1.1.0"
+ ],
+ "@wallet-standard/wallet": [
+  "1.1.0"
+ ],
+ "@walletconnect/core": [
+  "2.23.9"
+ ],
+ "@walletconnect/environment": [
+  "1.0.1"
+ ],
+ "@walletconnect/ethereum-provider": [
+  "2.21.1"
+ ],
+ "@walletconnect/events": [
+  "1.0.1"
+ ],
+ "@walletconnect/heartbeat": [
+  "1.2.2"
+ ],
+ "@walletconnect/jsonrpc-http-connection": [
+  "1.0.8"
+ ],
+ "@walletconnect/jsonrpc-provider": [
+  "1.0.14"
+ ],
+ "@walletconnect/jsonrpc-types": [
+  "1.0.4"
+ ],
+ "@walletconnect/jsonrpc-utils": [
+  "1.0.8"
+ ],
+ "@walletconnect/jsonrpc-ws-connection": [
+  "1.0.16"
+ ],
+ "@walletconnect/keyvaluestorage": [
+  "1.1.1"
+ ],
+ "@walletconnect/logger": [
+  "2.1.2",
+  "3.0.2"
+ ],
+ "@walletconnect/relay-api": [
+  "1.0.11"
+ ],
+ "@walletconnect/relay-auth": [
+  "1.1.0"
+ ],
+ "@walletconnect/safe-json": [
+  "1.0.2"
+ ],
+ "@walletconnect/sign-client": [
+  "2.23.9"
+ ],
+ "@walletconnect/time": [
+  "1.0.2"
+ ],
+ "@walletconnect/types": [
+  "2.21.0",
+  "2.21.1",
+  "2.23.9"
+ ],
+ "@walletconnect/universal-provider": [
+  "2.23.9"
+ ],
+ "@walletconnect/utils": [
+  "2.21.1",
+  "2.23.9"
+ ],
+ "@walletconnect/window-getters": [
+  "1.0.1"
+ ],
+ "@walletconnect/window-metadata": [
+  "1.0.1"
+ ],
+ "@zag-js/anatomy": [
+  "1.33.1"
+ ],
+ "@zag-js/aria-hidden": [
+  "1.33.1"
+ ],
+ "@zag-js/avatar": [
+  "1.33.1"
+ ],
+ "@zag-js/clipboard": [
+  "1.33.1"
+ ],
+ "@zag-js/collection": [
+  "1.33.1"
+ ],
+ "@zag-js/combobox": [
+  "1.33.1"
+ ],
+ "@zag-js/core": [
+  "1.33.1"
+ ],
+ "@zag-js/dialog": [
+  "1.33.1"
+ ],
+ "@zag-js/dismissable": [
+  "1.33.1"
+ ],
+ "@zag-js/dom-query": [
+  "1.33.1"
+ ],
+ "@zag-js/editable": [
+  "1.33.1"
+ ],
+ "@zag-js/focus-trap": [
+  "1.33.1"
+ ],
+ "@zag-js/focus-visible": [
+  "1.33.1"
+ ],
+ "@zag-js/i18n-utils": [
+  "1.33.1"
+ ],
+ "@zag-js/interact-outside": [
+  "1.33.1"
+ ],
+ "@zag-js/listbox": [
+  "1.33.1"
+ ],
+ "@zag-js/number-input": [
+  "1.33.1"
+ ],
+ "@zag-js/popper": [
+  "1.33.1"
+ ],
+ "@zag-js/qr-code": [
+  "1.33.1"
+ ],
+ "@zag-js/radio-group": [
+  "1.33.1"
+ ],
+ "@zag-js/remove-scroll": [
+  "1.33.1"
+ ],
+ "@zag-js/select": [
+  "1.33.1"
+ ],
+ "@zag-js/steps": [
+  "1.33.1"
+ ],
+ "@zag-js/svelte": [
+  "1.33.1"
+ ],
+ "@zag-js/types": [
+  "1.33.1"
+ ],
+ "@zag-js/utils": [
+  "1.33.1"
+ ],
+ "abitype": [
+  "1.0.6",
+  "1.0.8",
+  "1.2.3"
+ ],
+ "acorn": [
+  "8.15.0"
+ ],
+ "agent-base": [
+  "6.0.2"
+ ],
+ "agentkeepalive": [
+  "4.6.0"
+ ],
+ "aninest": [
+  "5.0.4"
+ ],
+ "ansi-regex": [
+  "5.0.1"
+ ],
+ "ansi-styles": [
+  "4.3.0"
+ ],
+ "anymatch": [
+  "3.1.3"
+ ],
+ "aria-query": [
+  "5.3.1"
+ ],
+ "assert-plus": [
+  "1.0.0"
+ ],
+ "asynckit": [
+  "0.4.0"
+ ],
+ "atomic-sleep": [
+  "1.0.0"
+ ],
+ "available-typed-arrays": [
+  "1.0.7"
+ ],
+ "axios": [
+  "1.20.0"
+ ],
+ "axios-retry": [
+  "4.5.0"
+ ],
+ "axobject-query": [
+  "4.1.0"
+ ],
+ "base-x": [
+  "5.0.1"
+ ],
+ "base58-js": [
+  "1.0.5",
+  "3.0.3"
+ ],
+ "base64-js": [
+  "1.5.1"
+ ],
+ "bech32": [
+  "2.0.0"
+ ],
+ "big.js": [
+  "6.2.2"
+ ],
+ "bigi": [
+  "1.4.2"
+ ],
+ "bindings": [
+  "1.5.0"
+ ],
+ "bip174": [
+  "2.1.1",
+  "3.0.0"
+ ],
+ "bip32-path": [
+  "0.4.2"
+ ],
+ "bip66": [
+  "1.1.5"
+ ],
+ "bitcoin-address-validation": [
+  "2.2.3",
+  "3.0.0"
+ ],
+ "bitcoinjs-lib": [
+  "6.1.7",
+  "7.0.1"
+ ],
+ "blakejs": [
+  "1.2.1"
+ ],
+ "bn.js": [
+  "4.12.2",
+  "5.2.2"
+ ],
+ "borsh": [
+  "0.7.0"
+ ],
+ "bowser": [
+  "2.14.1"
+ ],
+ "brorand": [
+  "1.1.0"
+ ],
+ "browserify-aes": [
+  "1.2.0"
+ ],
+ "bs58": [
+  "6.0.0"
+ ],
+ "bs58check": [
+  "3.0.1",
+  "4.0.0"
+ ],
+ "buffer": [
+  "6.0.3"
+ ],
+ "buffer-xor": [
+  "1.0.3"
+ ],
+ "bufferutil": [
+  "4.1.0"
+ ],
+ "call-bind": [
+  "1.0.8"
+ ],
+ "call-bind-apply-helpers": [
+  "1.0.2"
+ ],
+ "call-bound": [
+  "1.0.4"
+ ],
+ "camelcase": [
+  "5.3.1"
+ ],
+ "cborg": [
+  "4.5.8"
+ ],
+ "chalk": [
+  "5.6.2"
+ ],
+ "charenc": [
+  "0.0.2"
+ ],
+ "chokidar": [
+  "5.0.0"
+ ],
+ "cipher-base": [
+  "1.0.7"
+ ],
+ "cliui": [
+  "6.0.0"
+ ],
+ "clsx": [
+  "1.2.1",
+  "2.1.1"
+ ],
+ "color-convert": [
+  "2.0.1"
+ ],
+ "color-name": [
+  "1.1.4"
+ ],
+ "combined-stream": [
+  "1.0.8"
+ ],
+ "commander": [
+  "14.0.2",
+  "14.0.3",
+  "2.20.3"
+ ],
+ "cookie-es": [
+  "1.2.2"
+ ],
+ "core-js": [
+  "3.48.0"
+ ],
+ "core-util-is": [
+  "1.0.2",
+  "1.0.3"
+ ],
+ "crc-32": [
+  "1.2.2"
+ ],
+ "create-hash": [
+  "1.2.0"
+ ],
+ "create-hmac": [
+  "1.1.7"
+ ],
+ "cross-fetch": [
+  "3.2.0",
+  "4.1.0"
+ ],
+ "crossws": [
+  "0.3.5"
+ ],
+ "crypt": [
+  "0.0.2"
+ ],
+ "csstype": [
+  "3.2.3"
+ ],
+ "d3-array": [
+  "3.2.4"
+ ],
+ "d3-color": [
+  "3.1.0"
+ ],
+ "d3-format": [
+  "3.1.2"
+ ],
+ "d3-interpolate": [
+  "3.0.1"
+ ],
+ "d3-path": [
+  "3.1.0"
+ ],
+ "d3-scale": [
+  "4.0.2"
+ ],
+ "d3-shape": [
+  "3.2.0"
+ ],
+ "d3-time": [
+  "3.1.0"
+ ],
+ "d3-time-format": [
+  "4.1.0"
+ ],
+ "dag-jose-utils": [
+  "4.0.0"
+ ],
+ "date-fns": [
+  "2.30.0"
+ ],
+ "dayjs": [
+  "1.11.13"
+ ],
+ "debug": [
+  "4.3.4",
+  "4.4.3"
+ ],
+ "decamelize": [
+  "1.2.0"
+ ],
+ "decode-uri-component": [
+  "0.2.2"
+ ],
+ "deep-freeze-strict": [
+  "1.1.1"
+ ],
+ "define-data-property": [
+  "1.1.4"
+ ],
+ "defu": [
+  "6.1.4"
+ ],
+ "delay": [
+  "5.0.0"
+ ],
+ "delayed-stream": [
+  "1.0.0"
+ ],
+ "derive-valtio": [
+  "0.1.0"
+ ],
+ "destr": [
+  "2.0.5"
+ ],
+ "detect-browser": [
+  "5.3.0"
+ ],
+ "devalue": [
+  "5.9.2"
+ ],
+ "dijkstrajs": [
+  "1.0.3"
+ ],
+ "dinero.js": [
+  "1.9.1"
+ ],
+ "drbg.js": [
+  "1.0.1"
+ ],
+ "dunder-proto": [
+  "1.0.1"
+ ],
+ "duplexify": [
+  "4.1.3"
+ ],
+ "eciesjs": [
+  "0.4.18"
+ ],
+ "ecurve": [
+  "1.0.6"
+ ],
+ "elliptic": [
+  "6.6.1"
+ ],
+ "emoji-regex": [
+  "8.0.0"
+ ],
+ "encode-utf8": [
+  "1.0.3"
+ ],
+ "end-of-stream": [
+  "1.4.5"
+ ],
+ "engine.io-client": [
+  "6.6.4"
+ ],
+ "engine.io-parser": [
+  "5.2.3"
+ ],
+ "es-define-property": [
+  "1.0.1"
+ ],
+ "es-errors": [
+  "1.3.0"
+ ],
+ "es-object-atoms": [
+  "1.1.1"
+ ],
+ "es-set-tostringtag": [
+  "2.1.0"
+ ],
+ "es-toolkit": [
+  "1.44.0"
+ ],
+ "es6-promise": [
+  "4.2.8"
+ ],
+ "es6-promisify": [
+  "5.0.0"
+ ],
+ "esm-env": [
+  "1.2.2"
+ ],
+ "esrap": [
+  "2.3.6"
+ ],
+ "eth-rpc-errors": [
+  "4.0.3"
+ ],
+ "ethereum-cryptography": [
+  "2.2.1"
+ ],
+ "eventemitter2": [
+  "6.4.9"
+ ],
+ "eventemitter3": [
+  "5.0.1",
+  "5.0.4"
+ ],
+ "events": [
+  "3.3.0"
+ ],
+ "evp_bytestokey": [
+  "1.0.3"
+ ],
+ "extension-port-stream": [
+  "3.0.0",
+  "4.2.0"
+ ],
+ "extsprintf": [
+  "1.4.1"
+ ],
+ "eyes": [
+  "0.1.8"
+ ],
+ "fast-deep-equal": [
+  "3.1.3"
+ ],
+ "fast-redact": [
+  "3.5.0"
+ ],
+ "fast-safe-stringify": [
+  "2.1.1"
+ ],
+ "fast-stable-stringify": [
+  "1.0.0"
+ ],
+ "fastestsmallesttextencoderdecoder": [
+  "1.0.22"
+ ],
+ "file-uri-to-path": [
+  "1.0.0"
+ ],
+ "filter-obj": [
+  "1.1.0"
+ ],
+ "find-up": [
+  "4.1.0"
+ ],
+ "follow-redirects": [
+  "1.16.0"
+ ],
+ "for-each": [
+  "0.3.5"
+ ],
+ "form-data": [
+  "4.0.6"
+ ],
+ "function-bind": [
+  "1.1.2"
+ ],
+ "generator-function": [
+  "2.0.1"
+ ],
+ "get-caller-file": [
+  "2.0.5"
+ ],
+ "get-intrinsic": [
+  "1.3.0"
+ ],
+ "get-proto": [
+  "1.0.1"
+ ],
+ "gopd": [
+  "1.2.0"
+ ],
+ "h3": [
+  "1.15.5"
+ ],
+ "has-property-descriptors": [
+  "1.0.2"
+ ],
+ "has-symbols": [
+  "1.1.0"
+ ],
+ "has-tostringtag": [
+  "1.0.2"
+ ],
+ "hash-base": [
+  "3.1.2"
+ ],
+ "hash.js": [
+  "1.1.7"
+ ],
+ "hasown": [
+  "2.0.2",
+  "2.0.4"
+ ],
+ "hmac-drbg": [
+  "1.0.1"
+ ],
+ "hono": [
+  "4.12.12"
+ ],
+ "https": [
+  "1.0.0"
+ ],
+ "https-proxy-agent": [
+  "5.0.1"
+ ],
+ "humanize-ms": [
+  "1.2.1"
+ ],
+ "idb-keyval": [
+  "6.2.1",
+  "6.2.2"
+ ],
+ "ieee754": [
+  "1.2.1"
+ ],
+ "inherits": [
+  "2.0.4"
+ ],
+ "internmap": [
+  "2.0.3"
+ ],
+ "iron-webcrypto": [
+  "1.2.1"
+ ],
+ "is-arguments": [
+  "1.2.0"
+ ],
+ "is-buffer": [
+  "1.1.6"
+ ],
+ "is-callable": [
+  "1.2.7"
+ ],
+ "is-fullwidth-code-point": [
+  "3.0.0"
+ ],
+ "is-generator-function": [
+  "1.1.2"
+ ],
+ "is-reference": [
+  "3.0.3"
+ ],
+ "is-regex": [
+  "1.2.1"
+ ],
+ "is-retry-allowed": [
+  "2.2.0"
+ ],
+ "is-stream": [
+  "2.0.1"
+ ],
+ "is-typed-array": [
+  "1.1.15"
+ ],
+ "isarray": [
+  "1.0.0",
+  "2.0.5"
+ ],
+ "isomorphic-ws": [
+  "4.0.1"
+ ],
+ "isows": [
+  "1.0.6",
+  "1.0.7"
+ ],
+ "jayson": [
+  "4.3.0"
+ ],
+ "jose": [
+  "6.1.3"
+ ],
+ "js-tokens": [
+  "4.0.0"
+ ],
+ "jsbi": [
+  "3.2.5"
+ ],
+ "json-stringify-safe": [
+  "5.0.1"
+ ],
+ "jsontokens": [
+  "4.0.1"
+ ],
+ "keyvaluestorage-interface": [
+  "1.0.0"
+ ],
+ "klona": [
+  "2.0.6"
+ ],
+ "lit": [
+  "3.3.0"
+ ],
+ "lit-element": [
+  "4.2.2"
+ ],
+ "lit-html": [
+  "3.3.2"
+ ],
+ "locate-character": [
+  "3.0.0"
+ ],
+ "locate-path": [
+  "5.0.0"
+ ],
+ "lodash": [
+  "4.18.1"
+ ],
+ "long": [
+  "3.2.0"
+ ],
+ "loose-envify": [
+  "1.4.0"
+ ],
+ "lru-cache": [
+  "11.2.5"
+ ],
+ "magic-string": [
+  "0.30.21"
+ ],
+ "math-intrinsics": [
+  "1.1.0"
+ ],
+ "md5": [
+  "2.3.0"
+ ],
+ "md5.js": [
+  "1.3.5"
+ ],
+ "micro-ftch": [
+  "0.3.1"
+ ],
+ "mime-db": [
+  "1.52.0"
+ ],
+ "mime-types": [
+  "2.1.35"
+ ],
+ "minimalistic-assert": [
+  "1.0.1"
+ ],
+ "minimalistic-crypto-utils": [
+  "1.0.1"
+ ],
+ "mipd": [
+  "0.0.7"
+ ],
+ "moment": [
+  "2.30.1"
+ ],
+ "ms": [
+  "2.1.2",
+  "2.1.3"
+ ],
+ "multiformats": [
+  "13.4.2",
+  "9.9.0"
+ ],
+ "nan": [
+  "2.25.0"
+ ],
+ "node-fetch": [
+  "2.7.0"
+ ],
+ "node-fetch-native": [
+  "1.6.7"
+ ],
+ "node-gyp-build": [
+  "4.8.4"
+ ],
+ "node-mock-http": [
+  "1.0.4"
+ ],
+ "normalize-path": [
+  "3.0.0"
+ ],
+ "obj-multiplex": [
+  "1.0.0"
+ ],
+ "ofetch": [
+  "1.5.1"
+ ],
+ "on-exit-leak-free": [
+  "0.2.0",
+  "2.1.2"
+ ],
+ "once": [
+  "1.4.0"
+ ],
+ "openapi-fetch": [
+  "0.13.8"
+ ],
+ "openapi-typescript-helpers": [
+  "0.0.15"
+ ],
+ "ox": [
+  "0.11.3",
+  "0.14.15",
+  "0.6.7",
+  "0.6.9",
+  "0.9.17",
+  "0.9.3"
+ ],
+ "p-limit": [
+  "2.3.0"
+ ],
+ "p-locate": [
+  "4.1.0"
+ ],
+ "p-try": [
+  "2.2.0"
+ ],
+ "path-exists": [
+  "4.0.0"
+ ],
+ "picomatch": [
+  "2.3.1"
+ ],
+ "pino": [
+  "10.0.0",
+  "7.11.0"
+ ],
+ "pino-abstract-transport": [
+  "0.5.0",
+  "2.0.0"
+ ],
+ "pino-std-serializers": [
+  "4.0.0",
+  "7.1.0"
+ ],
+ "pngjs": [
+  "5.0.0"
+ ],
+ "pony-cause": [
+  "2.1.11"
+ ],
+ "porto": [
+  "0.2.35"
+ ],
+ "possible-typed-array-names": [
+  "1.1.0"
+ ],
+ "preact": [
+  "10.24.2"
+ ],
+ "process-nextick-args": [
+  "2.0.1"
+ ],
+ "process-warning": [
+  "1.0.0",
+  "5.0.0"
+ ],
+ "proxy-compare": [
+  "2.6.0",
+  "3.0.1"
+ ],
+ "proxy-from-env": [
+  "2.1.0"
+ ],
+ "proxy-memoize": [
+  "3.0.1"
+ ],
+ "pump": [
+  "3.0.4"
+ ],
+ "qrcode": [
+  "1.5.3",
+  "1.5.4"
+ ],
+ "query-string": [
+  "7.1.3"
+ ],
+ "quick-format-unescaped": [
+  "4.0.4"
+ ],
+ "radix3": [
+  "1.1.2"
+ ],
+ "react": [
+  "18.3.1"
+ ],
+ "react-dom": [
+  "18.3.1"
+ ],
+ "readable-stream": [
+  "2.3.8",
+  "3.6.2"
+ ],
+ "readdirp": [
+  "5.0.0"
+ ],
+ "real-require": [
+  "0.1.0",
+  "0.2.0"
+ ],
+ "require-directory": [
+  "2.1.1"
+ ],
+ "require-main-filename": [
+  "2.0.0"
+ ],
+ "ripemd160": [
+  "2.0.3"
+ ],
+ "rpc-websockets": [
+  "9.3.3"
+ ],
+ "safe-buffer": [
+  "5.1.2",
+  "5.2.1"
+ ],
+ "safe-regex-test": [
+  "1.1.0"
+ ],
+ "safe-stable-stringify": [
+  "2.5.0"
+ ],
+ "sats-connect": [
+  "3.5.0"
+ ],
+ "scheduler": [
+  "0.23.2"
+ ],
+ "secp256k1": [
+  "3.8.1"
+ ],
+ "semver": [
+  "7.7.2",
+  "7.7.4"
+ ],
+ "set-blocking": [
+  "2.0.0"
+ ],
+ "set-function-length": [
+  "1.2.2"
+ ],
+ "sha.js": [
+  "2.4.12"
+ ],
+ "sha256-uint8array": [
+  "0.10.7"
+ ],
+ "slow-redact": [
+  "0.3.2"
+ ],
+ "socket.io-client": [
+  "4.8.3"
+ ],
+ "socket.io-parser": [
+  "4.2.6"
+ ],
+ "sonic-boom": [
+  "2.8.0",
+  "4.2.0"
+ ],
+ "split-on-first": [
+  "1.1.0"
+ ],
+ "split2": [
+  "4.2.0"
+ ],
+ "stream-chain": [
+  "2.2.5"
+ ],
+ "stream-json": [
+  "1.9.1"
+ ],
+ "stream-shift": [
+  "1.0.3"
+ ],
+ "strict-uri-encode": [
+  "2.0.0"
+ ],
+ "string-width": [
+  "4.2.3"
+ ],
+ "string_decoder": [
+  "1.1.1",
+  "1.3.0"
+ ],
+ "strip-ansi": [
+  "6.0.1"
+ ],
+ "superstruct": [
+  "2.0.2"
+ ],
+ "svelte": [
+  "5.57.0"
+ ],
+ "text-encoding-utf-8": [
+  "1.0.2"
+ ],
+ "thread-stream": [
+  "0.15.2",
+  "3.1.0"
+ ],
+ "to-buffer": [
+  "1.2.2"
+ ],
+ "tr46": [
+  "0.0.3"
+ ],
+ "tslib": [
+  "1.14.1",
+  "2.8.1"
+ ],
+ "typed-array-buffer": [
+  "1.0.3"
+ ],
+ "typeforce": [
+  "1.18.0"
+ ],
+ "typescript": [
+  "5.9.3"
+ ],
+ "ufo": [
+  "1.6.3"
+ ],
+ "uint8array-tools": [
+  "0.0.8",
+  "0.0.9"
+ ],
+ "uint8arrays": [
+  "3.1.0",
+  "3.1.1"
+ ],
+ "uncrypto": [
+  "0.1.3"
+ ],
+ "undici-types": [
+  "7.16.0",
+  "7.19.2"
+ ],
+ "unstorage": [
+  "1.17.4"
+ ],
+ "uqr": [
+  "0.1.2"
+ ],
+ "use-sync-external-store": [
+  "1.2.0",
+  "1.4.0"
+ ],
+ "utf-8-validate": [
+  "5.0.10"
+ ],
+ "util": [
+  "0.12.5"
+ ],
+ "util-deprecate": [
+  "1.0.2"
+ ],
+ "uuid": [
+  "13.0.0",
+  "8.3.2",
+  "9.0.1"
+ ],
+ "valibot": [
+  "1.2.0"
+ ],
+ "valtio": [
+  "1.13.2",
+  "2.1.7"
+ ],
+ "varint": [
+  "6.0.0"
+ ],
+ "varuint-bitcoin": [
+  "1.1.2",
+  "2.0.0"
+ ],
+ "verror": [
+  "1.10.1"
+ ],
+ "viem": [
+  "2.23.2",
+  "2.45.1",
+  "2.47.17"
+ ],
+ "wagmi": [
+  "3.4.1"
+ ],
+ "webextension-polyfill": [
+  "0.10.0"
+ ],
+ "webidl-conversions": [
+  "3.0.1"
+ ],
+ "whatwg-fetch": [
+  "3.6.20"
+ ],
+ "whatwg-url": [
+  "5.0.0"
+ ],
+ "which-module": [
+  "2.0.1"
+ ],
+ "which-typed-array": [
+  "1.1.20"
+ ],
+ "wrap-ansi": [
+  "6.2.0"
+ ],
+ "wrappy": [
+  "1.0.2"
+ ],
+ "ws": [
+  "8.19.0",
+  "8.20.0"
+ ],
+ "xmlhttprequest-ssl": [
+  "2.1.2"
+ ],
+ "y18n": [
+  "4.0.3"
+ ],
+ "yargs": [
+  "15.4.1"
+ ],
+ "yargs-parser": [
+  "18.1.3"
+ ],
+ "zimmerframe": [
+  "1.1.4"
+ ],
+ "zod": [
+  "3.22.4",
+  "3.25.76",
+  "4.3.6"
+ ],
+ "zustand": [
+  "5.0.0",
+  "5.0.12",
+  "5.0.3"
+ ]
+}

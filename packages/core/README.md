@@ -1,8 +1,8 @@
 # @vsc.eco/crosschain-core
 
-Pure swap math and operation builders for the Magi (VSC) L2 DEX. Zero runtime dependencies, no network calls.
+OsaSwap's swap math as pure functions: no network, no framework.
 
-Ports the CLP swap formula from the Altera app and emits the exact L1 ops (`transfer` + `custom_json`) that the router expects, so callers can preview, build, and broadcast swaps without any framework.
+`calculateSwap`, `calculateTwoHopSwap`, `calculateRouteSwap` and the rest are OsaSwap's own `calc.ts` (re-exported from the copy pinned in `packages/widget/osaswap/`), so a quote made with them is the quote osaswap.com shows for the same pool reserves. BigInt throughout.
 
 ## Install
 
@@ -13,33 +13,28 @@ pnpm add @vsc.eco/crosschain-core
 ## Usage
 
 ```ts
-import {
-  calculateSwap,
-  getHiveDepositOp,
-  getHiveSwapOp,
-  CoinAmount,
-  MAINNET_CONFIG
-} from '@vsc.eco/crosschain-core';
+import { calculateSwap, CoinAmount } from '@vsc.eco/crosschain-core';
 
 const amount = CoinAmount.fromDecimal('10', 'HBD');
 
-const { expectedOutput, minAmountOut } = calculateSwap(
+// reserves of the pool, in smallest units: the input side, then the output side
+const { expectedOutput, minAmountOut, totalFee, feeBps } = calculateSwap(
   amount.raw,
   reserveIn,
   reserveOut,
-  100 // 1% slippage, in bps
+  100 // slippage, in bps
 );
-
-const depositOp = getHiveDepositOp({
-  from: 'alice',
-  toDid: 'hive:alice',
-  amount,
-  config: MAINNET_CONFIG
-});
 ```
+
+The fee model is the router's: the protocol fee (8 bps of the output, quoted at the stabilizer's 2x cap, so the quote is a floor) and the slip fee, with OsaSwap's rule for how they combine (`slipFeeRuleInForce()`). `tests/math.test.ts` works one real pool state through by hand.
+
+Also exported: `MAINNET_CONFIG` and `TESTNET_CONFIG` (the router, BTC mapping contract, gateway and nodes OsaSwap uses; checked against OsaSwap's source by `tests/config.test.ts`), the bps helpers, the RC sizing OsaSwap's swaps use, and `CoinAmount`.
+
+## Not here any more (0.0.x)
+
+The operation builders (`getHiveDepositOp`, `getHiveSwapOp`, ...) are gone: build swaps with [`@vsc.eco/crosschain-sdk`](https://github.com/vsc-eco/crosschain-sdk/tree/main/packages/sdk)'s `buildSwap()`, which returns OsaSwap's own operations for the swap.
 
 ## See also
 
-- [`@vsc.eco/crosschain-sdk`](https://github.com/vsc-eco/crosschain-sdk/tree/main/packages/sdk) — higher-level client with pool/price/balance providers and `quickSwap()`.
-- [`@vsc.eco/crosschain-widget`](https://github.com/vsc-eco/crosschain-sdk/tree/main/packages/widget) — drop-in React + web component UI.
-- [Repository README](https://github.com/vsc-eco/crosschain-sdk#readme) — full architecture, routing rules, swap paths.
+- [`@vsc.eco/crosschain-sdk`](https://github.com/vsc-eco/crosschain-sdk/tree/main/packages/sdk): quotes, checks and operations for apps and bots.
+- [`@vsc.eco/crosschain-widget`](https://github.com/vsc-eco/crosschain-sdk/tree/main/packages/widget): OsaSwap's swap card for your site.

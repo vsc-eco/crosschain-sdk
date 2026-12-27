@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>0.0.x page: properties set before the element is defined</title>
+</head>
+<body style="margin: 0; background: #0b0a14">
+<magi-quickswap id="swap"></magi-quickswap>
+<script>
+	// As 0.0.x's README wrote it: a classic script, which runs before the module
+	// below defines the element, so these land as plain properties first.
+	const el = document.getElementById('swap');
+	el.config = { network: 'vsc-mainnet', referral: { beneficiary: 'altera.app', bps: 25 } };
+	el.username = 'lordbutterfly';
+	el.onBroadcast = (ops, keyType) => {
+		window.__broadcast = { ops, keyType };
+		return Promise.reject(Object.assign(new Error('Refused by the test page.'), { code: 4001 }));
+	};
+	el.onSuccess = (txId) => (window.__success = txId);
+	el.onError = (err) => (window.__error = err.message);
+</script>
+<script type="module" src="/dist/webcomponent.js"></script>
+</body>
+</html>

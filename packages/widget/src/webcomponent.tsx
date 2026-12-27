@@ -1,37 +1,40 @@
-import r2wc from '@r2wc/react-to-web-component';
-import { MagiQuickSwap, type MagiQuickSwapProps } from './QuickSwap.js';
-import './styles.css';
-
 /**
- * Register <magi-quickswap /> as a web component so non-React hosts (vanilla
- * JS, Vue, Svelte, Next SSR, etc.) can embed the widget with a single tag.
- *
- * Props are assigned at the DOM level via `element.aioha = ...`,
- * `element.username = '...'`, etc. Attributes are not used for object-valued
- * props (Aioha instance, config, providers); use the property syntax.
+ * @vsc.eco/crosschain-widget/webcomponent: registers <osaswap-swap> and, for
+ * pages written against 0.0.x, <magi-quickswap> as the same element.
+ * 0.0.x set objects as properties: aioha, username and onBroadcast work as
+ * they did (the card signs as the app's user), `config.referral` becomes the
+ * fee; pools, prices and keyType are not read (the card reads its own).
  */
-const WebComponent = r2wc(MagiQuickSwap as unknown as (p: MagiQuickSwapProps) => JSX.Element, {
-	props: {
-		username: 'string',
-		defaultAssetIn: 'string',
-		defaultAssetOut: 'string',
-		defaultSlippageBps: 'number',
-		className: 'string',
-		aioha: 'json',
-		config: 'json',
-		pools: 'json',
-		prices: 'json',
-		keyType: 'json',
-		onSuccess: 'function',
-		onError: 'function',
-		onBroadcast: 'function'
-	}
-});
+import './osaswap-swap.js';
 
-if (typeof window !== 'undefined' && typeof customElements !== 'undefined') {
-	if (!customElements.get('magi-quickswap')) {
-		customElements.define('magi-quickswap', WebComponent);
+if (typeof window !== 'undefined' && !customElements.get('magi-quickswap')) {
+	const Base = customElements.get('osaswap-swap') as CustomElementConstructor;
+	class MagiQuickSwapElement extends Base {
+		set config(c: { network?: string; referral?: { beneficiary: string; bps: number } | null } | undefined) {
+			// Passed as it is: the element refuses a value that is not a network.
+			if (c?.network) this.setAttribute('network', c.network);
+			if (c?.referral?.beneficiary) this.setAttribute('fee-account', c.referral.beneficiary);
+			if (c?.referral?.bps !== undefined) this.setAttribute('fee-bps', String(c.referral.bps));
+		}
+		set defaultAssetIn(v: string) {
+			this.setAttribute('from', String(v).toLowerCase());
+		}
+		set defaultAssetOut(v: string) {
+			this.setAttribute('to', String(v).toLowerCase());
+		}
+		// One listener each, calling the callback set last (0.0.x replaced it).
+		private successFn: ((txId: string) => void) | null = null;
+		private errorFn: ((err: Error) => void) | null = null;
+		set onSuccess(fn: (txId: string) => void) {
+			if (!this.successFn) this.addEventListener('osaswap-submitted', (e) => this.successFn?.((e as CustomEvent).detail?.txId));
+			this.successFn = fn;
+		}
+		set onError(fn: (err: Error) => void) {
+			if (!this.errorFn) this.addEventListener('osaswap-error', (e) => this.errorFn?.(new Error((e as CustomEvent).detail?.message)));
+			this.errorFn = fn;
+		}
 	}
+	customElements.define('magi-quickswap', MagiQuickSwapElement);
 }
 
-export { WebComponent as MagiQuickSwapElement };
+export {};

@@ -1,11 +1,11 @@
 {
 	"name": "@vsc.eco/crosschain-core",
-	"version": "0.0.3",
+	"version": "0.1.0",
 	"publishConfig": {
 		"access": "public"
 	},
 	"license": "MIT",
-	"description": "Magi (VSC) L2 operation builders + swap math — pure functions, no framework dependencies",
+	"description": "OsaSwap's swap math for the Magi (VSC) DEX as pure functions: no network, no framework",
 	"keywords": [
 		"hive",
 		"vsc",

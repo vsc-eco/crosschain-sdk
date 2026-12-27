@@ -1,0 +1,15 @@
+query SimulateContractCalls($input: SimulateContractCallsInput!, $account: String!) {
+	simulateContractCalls(input: $input) {
+		success
+		err
+		err_msg
+		rc_used
+		ret
+	}
+	getAccountRC(account: $account) {
+		amount
+	}
+	localNodeInfo {
+		last_processed_block
+	}
+}

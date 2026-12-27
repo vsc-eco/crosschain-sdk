@@ -2,9 +2,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["svelte", "vite/client", "node"]
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["node_modules", "dist", "tests"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "shims/**/*.ts", "tests/**/*.ts"],
+  // shims/headless is the SDK's (packages/sdk aliases it in); its typecheck covers it.
+  "exclude": ["node_modules", "dist", "osaswap", "generated", "shims/headless"]
 }
